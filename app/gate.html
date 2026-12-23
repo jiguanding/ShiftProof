@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>ShiftProof · Does the old QR still work?</title>
+<style>/*styles*/</style>
+<header><div class="wrap bar">
+ <div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="11" fill="#233edf"/><path d="M8 13h26v5a3 3 0 0 0 0 6v5H8v-5a3 3 0 0 0 0-6Z" fill="#e1ff78"/><path fill="none" stroke="#152043" stroke-width="2.8" d="m15 20 4 4 8-8"/></svg>ShiftProof</div>
+ <div class="end"><span class="chip" id="mode">Recorded shift</span><button class="link" id="evidence">Receipts ↗</button><button class="outline" id="live">Try a message</button></div>
+</div></header>
+<main class="wrap">
+<nav aria-label="Recorded shift"><button data-step="0">01 <span>Switch senders</span></button><button data-step="1">02 <span>Find approval</span></button><button data-step="2">03 <span>Check slips</span></button></nav>
+<section id="story" aria-live="polite"></section>
+<footer><div><b>Food pantry</b> &nbsp; / &nbsp; Sandbox shift &nbsp; · &nbsp; Matrix + OpenClaw + Qwen</div><button id="reset" class="link">↺ &nbsp; Replay from start</button></footer>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="bar top"><strong id="panelTitle"></strong><button id="close" aria-label="Close">✕</button></div><div id="body"></div></dialog>
+<script type="application/json" id="data">/*evidence*/</script>
+<script>/*script*/</script>
+</html>

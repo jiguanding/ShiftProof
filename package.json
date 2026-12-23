@@ -1,0 +1,13 @@
+{
+  "name": "shiftproof",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "replay": "node scripts/showcase/build.mjs && node scripts/showcase/verify.mjs",
+    "test:core": "node scripts/stage.mjs && node scripts/dispatch-test.mjs && node scripts/dispatch-invariants.mjs && npm run replay",
+    "test:traces": "node scripts/tracing/audit.mjs && node scripts/tracing/view.mjs",
+    "test": "npm run test:core && npm run test:traces",
+    "live": "npm run replay && node scripts/showcase/live.mjs"
+  }
+}

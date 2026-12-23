@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pantry dispatch · Matrix</title><link rel="stylesheet" href="/dispatch.css"><script type="module" src="/room.mjs"></script></head>
+<body class="worker"><header class="mast"><a class="brand" href="/#matrix"><span class="logo">S</span>ShiftProof</a><a href="/#matrix">View room receipts →</a></header>
+<main class="worker-main"><section class="box">
+<div class="eyebrow">Isolated Synapse <i></i> Matrix</div><h1>Pantry dispatch</h1>
+<p id="who" class="subtle">Sign in to the private test room. Only use synthetic messages.</p>
+<form id="login">
+ <label class="label" for="user">Sandbox account</label><select id="user"><option value="maya">@maya:shiftproof.test</option><option value="sofia">@sofia:shiftproof.test</option></select>
+ <label class="label" for="password">Local account password</label><input type="password" autocomplete="off" id="password" required>
+ <p class="subtle">On the machine running the demo, open <code>.runtime/private/maya.txt</code> or <code>sofia.txt</code>. Do not share passwords.</p>
+ <button>Sign in to Matrix</button>
+</form>
+<div id="chat" hidden>
+ <div class="row between"><span class="eyebrow">Processed messages</span><button class="secondary" id="logout">Sign out</button></div>
+ <div id="conversation"></div>
+ <form id="send"><label class="label" for="message">Message the room</label>
+ <textarea id="message" required maxlength="600" placeholder="Switch the pickup to South. North is canceled."></textarea>
+ <button>Send to Matrix</button></form>
+</div>
+<p role="status" id="status"></p></section></main></body></html>

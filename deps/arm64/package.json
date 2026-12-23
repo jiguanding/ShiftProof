@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "openclaw": "2026.12.17"
+  },
+  "name": "shiftproof-arm64",
+  "private": true
+}

@@ -1,0 +1,15 @@
+.runtime/
+node_modules/
+.shiftproof-sentry-dsn*
+.env*
+*.gguf
+*.pem
+*.key
+*.log
+*.zip
+*.mp4
+*.tar.gz
+.DS_Store
+ShiftProof*.html
+coverage/
+npm-debug.log*

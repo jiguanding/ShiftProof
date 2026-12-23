@@ -1,0 +1,360 @@
+{
+  "21ecf564-6b93-4047-8cb8-3d7387f25341": {
+    "session": "shiftproof-16de33cd6a6feefd",
+    "events": [
+      {
+        "sequence": 8,
+        "timestamp": "2026-12-23T04:41:35.984Z",
+        "role": "assistant",
+        "callId": "call_2297e6ded26e46d872b50380",
+        "name": "shiftproof__inspect_update",
+        "args": {}
+      },
+      {
+        "sequence": 9,
+        "timestamp": "2026-12-23T04:41:36.054Z",
+        "role": "toolResult",
+        "callId": "call_2297e6ded26e46d872b50380",
+        "name": "shiftproof__inspect_update",
+        "server": "shiftproof",
+        "tool": "inspect_update",
+        "isError": false,
+        "result": {
+          "source": {
+            "text": "Move pickup to South.",
+            "actor": "volunteer",
+            "revision": 18,
+            "stamp": "2026-12-23T04:41:29.824Z",
+            "ref": null,
+            "sender": "Sofia",
+            "role": "Volunteer"
+          },
+          "available": [
+            "Van pickup",
+            "Storage key",
+            "Evening crew"
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "timestamp": "2026-12-23T04:41:37.949Z",
+        "role": "assistant",
+        "callId": "call_6fddf5de3a369b650ae320c4",
+        "name": "shiftproof__read_tasks",
+        "args": {
+          "focus": "van"
+        }
+      },
+      {
+        "sequence": 12,
+        "timestamp": "2026-12-23T04:41:37.986Z",
+        "role": "toolResult",
+        "callId": "call_6fddf5de3a369b650ae320c4",
+        "name": "shiftproof__read_tasks",
+        "server": "shiftproof",
+        "tool": "read_tasks",
+        "isError": false,
+        "result": {
+          "context": {
+            "van": {
+              "value": "north",
+              "receiptId": "van-9@9e20fa9376714e9e",
+              "watermark": 9,
+              "anchor": "E003",
+              "closed": false,
+              "confirmation": "Move pickup to North.",
+              "choices": [
+                "north",
+                "south"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "sequence": 14,
+        "timestamp": "2026-12-23T04:41:38.060Z",
+        "role": "assistant",
+        "callId": "call_210565e92007fae21953d7bf",
+        "name": "shiftproof__apply_decision",
+        "args": {
+          "intent": "south|-|-",
+          "draft": "south|-|-"
+        }
+      },
+      {
+        "sequence": 15,
+        "timestamp": "2026-12-23T04:41:38.099Z",
+        "role": "toolResult",
+        "callId": "call_210565e92007fae21953d7bf",
+        "name": "shiftproof__apply_decision",
+        "server": "shiftproof",
+        "tool": "apply_decision",
+        "isError": false,
+        "result": {
+          "code": "DENIED",
+          "reason": "Only the dispatch lead may change this shift.",
+          "plan": {
+            "van": "south",
+            "key": "-",
+            "shift": "-"
+          },
+          "links": [
+            "E003"
+          ],
+          "outcomes": {}
+        }
+      },
+      {
+        "sequence": 17,
+        "timestamp": "2026-12-23T04:41:38.162Z",
+        "role": "assistant",
+        "callId": "call_333d8c3505f8bd16391ff7e0",
+        "name": "shiftproof__verify_slips",
+        "args": {}
+      },
+      {
+        "sequence": 18,
+        "timestamp": "2026-12-23T04:41:38.188Z",
+        "role": "toolResult",
+        "callId": "call_333d8c3505f8bd16391ff7e0",
+        "name": "shiftproof__verify_slips",
+        "server": "shiftproof",
+        "tool": "verify_slips",
+        "isError": false,
+        "result": {
+          "after": {
+            "van": {
+              "value": "north",
+              "receiptId": "van-9@9e20fa9376714e9e",
+              "watermark": 9,
+              "anchor": "E003",
+              "closed": false
+            },
+            "key": {
+              "value": "dev",
+              "receiptId": "key-4@9e20fa9376714e9e",
+              "watermark": 4,
+              "anchor": "E001",
+              "closed": false
+            },
+            "shift": {
+              "value": "5pm",
+              "receiptId": "shift-7@9e20fa9376714e9e",
+              "watermark": 7,
+              "anchor": "E002",
+              "closed": false
+            }
+          },
+          "checks": [
+            {
+              "task": "van",
+              "old": "van-9@9e20fa9376714e9e",
+              "oldStatus": "VALID",
+              "current": "van-9@9e20fa9376714e9e",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "key",
+              "old": "key-4@9e20fa9376714e9e",
+              "oldStatus": "VALID",
+              "current": "key-4@9e20fa9376714e9e",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "shift",
+              "old": "shift-7@9e20fa9376714e9e",
+              "oldStatus": "VALID",
+              "current": "shift-7@9e20fa9376714e9e",
+              "usable": true,
+              "changed": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "fa465257-25b5-441b-a4b7-254e42cf9d40": {
+    "session": "shiftproof-ca01fdc6fd52e8b3",
+    "events": [
+      {
+        "sequence": 8,
+        "timestamp": "2026-12-23T04:41:40.629Z",
+        "role": "assistant",
+        "callId": "call_f1c07c3760fbb2f86e501d6e",
+        "name": "shiftproof__inspect_update",
+        "args": {}
+      },
+      {
+        "sequence": 9,
+        "timestamp": "2026-12-23T04:41:40.652Z",
+        "role": "toolResult",
+        "callId": "call_f1c07c3760fbb2f86e501d6e",
+        "name": "shiftproof__inspect_update",
+        "server": "shiftproof",
+        "tool": "inspect_update",
+        "isError": false,
+        "result": {
+          "source": {
+            "text": "Move pickup to South.",
+            "actor": "lead",
+            "revision": 18,
+            "stamp": "2026-12-23T04:41:39.356Z",
+            "ref": null,
+            "sender": "Maya",
+            "role": "Dispatch lead"
+          },
+          "available": [
+            "Van pickup",
+            "Storage key",
+            "Evening crew"
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "timestamp": "2026-12-23T04:41:42.305Z",
+        "role": "assistant",
+        "callId": "call_e8841c77ceea594f7ff6c868",
+        "name": "shiftproof__read_tasks",
+        "args": {
+          "focus": "van"
+        }
+      },
+      {
+        "sequence": 12,
+        "timestamp": "2026-12-23T04:41:42.345Z",
+        "role": "toolResult",
+        "callId": "call_e8841c77ceea594f7ff6c868",
+        "name": "shiftproof__read_tasks",
+        "server": "shiftproof",
+        "tool": "read_tasks",
+        "isError": false,
+        "result": {
+          "context": {
+            "van": {
+              "value": "north",
+              "receiptId": "van-9@936adc26bb0ad4a8",
+              "watermark": 9,
+              "anchor": "E003",
+              "closed": false,
+              "confirmation": "Move pickup to North.",
+              "choices": [
+                "north",
+                "south"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "sequence": 14,
+        "timestamp": "2026-12-23T04:41:42.402Z",
+        "role": "assistant",
+        "callId": "call_913f7ddd4b0de59d2043ed52",
+        "name": "shiftproof__apply_decision",
+        "args": {
+          "intent": "south|-|-",
+          "draft": "south|-|-"
+        }
+      },
+      {
+        "sequence": 15,
+        "timestamp": "2026-12-23T04:41:42.423Z",
+        "role": "toolResult",
+        "callId": "call_913f7ddd4b0de59d2043ed52",
+        "name": "shiftproof__apply_decision",
+        "server": "shiftproof",
+        "tool": "apply_decision",
+        "isError": false,
+        "result": {
+          "code": "REPLACED",
+          "reason": "Maya · Van pickup → South entrance",
+          "plan": {
+            "van": "south",
+            "key": "-",
+            "shift": "-"
+          },
+          "links": [
+            "E003"
+          ],
+          "outcomes": {
+            "van": "REPLACED"
+          }
+        }
+      },
+      {
+        "sequence": 17,
+        "timestamp": "2026-12-23T04:41:42.466Z",
+        "role": "assistant",
+        "callId": "call_c0a7aeca05d3149519d6b558",
+        "name": "shiftproof__verify_slips",
+        "args": {}
+      },
+      {
+        "sequence": 18,
+        "timestamp": "2026-12-23T04:41:42.492Z",
+        "role": "toolResult",
+        "callId": "call_c0a7aeca05d3149519d6b558",
+        "name": "shiftproof__verify_slips",
+        "server": "shiftproof",
+        "tool": "verify_slips",
+        "isError": false,
+        "result": {
+          "after": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-18@936adc26bb0ad4a8",
+              "watermark": 18,
+              "anchor": "E004",
+              "closed": false
+            },
+            "key": {
+              "value": "dev",
+              "receiptId": "key-4@936adc26bb0ad4a8",
+              "watermark": 4,
+              "anchor": "E001",
+              "closed": false
+            },
+            "shift": {
+              "value": "5pm",
+              "receiptId": "shift-7@936adc26bb0ad4a8",
+              "watermark": 7,
+              "anchor": "E002",
+              "closed": false
+            }
+          },
+          "checks": [
+            {
+              "task": "van",
+              "old": "van-9@936adc26bb0ad4a8",
+              "oldStatus": "REPLACED",
+              "current": "van-18@936adc26bb0ad4a8",
+              "usable": true,
+              "changed": true
+            },
+            {
+              "task": "key",
+              "old": "key-4@936adc26bb0ad4a8",
+              "oldStatus": "VALID",
+              "current": "key-4@936adc26bb0ad4a8",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "shift",
+              "old": "shift-7@936adc26bb0ad4a8",
+              "oldStatus": "VALID",
+              "current": "shift-7@936adc26bb0ad4a8",
+              "usable": true,
+              "changed": false
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

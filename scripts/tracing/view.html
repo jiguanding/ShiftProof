@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:"><title>ShiftProof | Does a second vote count?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171820;color:#f5f5fd;font:17px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;--green:#bcf77c;--ink:#b4b8ca;--line:#393b4a;--red:#ffab91;--purple:#c4afff}main{max-width:1232px;margin:auto;padding:18px 28px}header,nav,.row,footer,.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding-bottom:14px;border-bottom:1px solid var(--line)}header strong{font-size:24px;letter-spacing:-1px}header strong:before{content:"✓";background:var(--green);border-radius:7px;padding:2px 6px;color:#161920;margin-right:9px}small,footer,.muted{color:var(--ink);font-size:15px}header small{margin-right:auto}button,select,a{font:inherit;cursor:pointer;color:inherit;border:1px solid var(--line);background:#262834;border-radius:8px;padding:8px 13px;font-size:15px}button:hover,select:hover{border-color:var(--purple)}button[aria-pressed=true]{background:var(--purple);color:#18121e;font-weight:650}select{max-width:100%}
+h1{font-size:clamp(25px,3.1vw,45px);line-height:1.1;margin:19px 0 13px;letter-spacing:-.038em}p{margin:6px 0 13px}nav{margin:14px 0 8px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:15px 0}.card{min-width:0;background:#20222d;border:1px solid var(--line);padding:16px 20px;border-radius:15px}.head{font-weight:650;font-size:20px}.head span{margin-left:auto;font-weight:500;font-size:16px}.head b{font-size:25px}
+.purple,.head b{color:var(--purple)}.green,.fixed b{color:var(--green)}.red{color:var(--red)}.badge{font:bold 13px ui-monospace,Menlo,monospace;letter-spacing:.07em}.call{display:grid;grid-template-columns:22% 26% 1fr 15% 13%;align-items:center;gap:5px;padding:5px 6px;font:15px/1.25 ui-monospace,Menlo,monospace}.call span:nth-last-child(-n+2){text-align:right}.call i{display:block;background:var(--purple);height:8px;border-radius:8px}.fixed i{background:var(--green)}.dup{background:#492e30;color:#ffb499}.dup i{background:var(--red)}.legend{color:var(--ink);font-size:12px;letter-spacing:.06em;margin-top:8px}.result{padding-top:10px;border-top:1px solid var(--line);margin-top:9px}.row{justify-content:space-between}.tools{font:13px/1.5 Menlo,monospace;color:var(--ink);margin-top:5px}.read{color:var(--green)}.trace{font:13px Menlo,monospace;color:var(--ink)}.hero{font-size:21px}.foot{margin-top:16px;line-height:1.55}.note{border-left:3px solid var(--purple);padding:4px 14px;font-size:17px}.box{min-height:183px}.box .call{padding-block:3.5px}.fixed .box{background:none}.bad{color:var(--red)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--ink);font-size:14px}.total{font:650 42px/1.15 -apple-system,Arial;margin:8px 0;color:var(--green)}.photo{display:none;width:100%;margin-top:12px}summary{cursor:pointer}details{margin-top:14px;overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-all}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.box{min-height:0}.card{padding:12px}main{padding:14px}.call{font-size:12px;gap:2px}.legend{font-size:11px}.hero{font-size:17px}.total{font-size:34px}}@media(max-width:540px){.call{grid-template-columns:24% 28% 1fr 16% 13%;font-size:11px}.call span:nth-child(2){overflow:hidden}.head{font-size:16px}.head span{font-size:14px}td,th{font-size:13px;padding:7px 4px}header{gap:5px}button,select{font-size:14px;padding:8px}.tools{font-size:12px}}
+</style><main>
+<header><strong>ShiftProof</strong><small>OpenClaw × Qwen &nbsp; / &nbsp; Recorded sandbox runs</small><button id="pairs">Compare traces</button><button id="total">All 12 pairs</button><button id="photos">Sentry screenshots</button></header>
+<div id="bar"><nav><button data-n="0">One reason</button><button data-n="7">Two reasons</button><button data-n="9">Volunteer</button><button data-n="6">Ambiguous</button><button data-n="4">Missed match</button><select id="choice" aria-label="Choose a probe"></select></nav></div>
+<div id="panel" aria-live="polite"></div>
+<img class="photo" src="__before__" alt="Sentry Agent Activity before, 670 tokens with reverse flagged as repeated"><img class="photo" src="__after__" alt="Sentry after, 539 tokens with zero duplicates"><img class="photo" src="__agents__" alt="Sentry dashboard with 30 runs and 128 tool calls">
+<footer class="foot">Offline evidence · Dec 23, 2026 UTC · No model runs here. Times are individual observations. Counts include input and output tokens.</footer>
+</main><script>
+const {original:a,distinct:b}=__RESULTS__
+const el=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],out=el('#panel'),sel=el('select')
+let n=0
+const titles=['Charity ride','Parade','Bicycle ride','Flood','Fundraiser','Strike','Vague closure','Ride vs. market','Farmers market','Wrong role','Conditional','Heating failure']
+const notes=[
+'The first two baseline requests are identical. Reversing one item changes nothing.',
+'No parade in the record. Both versions stop before reading a destination.',
+'“Sponsored bicycle ride” still finds the charity ride. The old North slip stays retired.',
+'This wording took the ordinary intent path. There was no list to reverse.',
+'The charity ride was the intended match. Both versions miss it. The fix stops earlier.',
+'There is no record of a transit strike. Both versions keep the assignment private.',
+'Two plausible closures. The list votes agree, but the individual checks find two candidates.',
+'Two reasons change the order of the list. Both requests stay, and both select E005.',
+'The market approval is E020. Both runs read that record alone.',
+'Sofia sends the same words as Maya. The role check stops retrieval before inference.',
+'“On my signal” delays action. No approval is opened and Qwen is never called.',
+'The scope check stops this request before it reaches the history search.']
+const sec=ms=>(ms/1000).toFixed(3)+' s'
+const fmt=x=>x.toLocaleString('en-US')
+function view(id){
+ all('header button').forEach(b=>b.setAttribute('aria-pressed',b.id===id));el('#bar').hidden=id!=='pairs'
+ all('.photo').forEach(img=>img.style.display='none')
+}
+function card(x,fix){
+ const lines=x.calls.map((m,i)=>`<div class="call ${m.repeat||i===0&&x.calls[1]?.repeat?'dup':''}"><span>${m.phase}</span><span title="${m.hash}">${m.hash.slice(0,10)}</span><span><i style="width:${Math.min(100,m.ms/5)}%"></i></span><span>${m.ms}</span><span>${m.input+m.output}</span></div>`).join('')
+ return `<div class="card ${fix?'fixed':''}"><div class="head">${fix?'After':'Before'} <span>${x.calls.length} calls · ${sec(x.ms)}</span> <b>${x.tokens} tokens</b></div>
+ <div class="call legend"><span>PHASE</span><span>BODY HASH¹</span><span></span><span>MS</span><span>TOKENS</span></div>
+ <div class="box">${lines||'<p class="green hero">Stopped before the model.</p>'}</div>
+ <div class="row result"><strong class="${x.choice?'green':'purple'}">${x.choice?'Read '+x.choice:'No assignment read'}</strong><span>${x.lookup} · ${x.outcome}</span></div>
+ <div class="tools">${x.tools.map(t=>t==='read_assignment'?'<span class="read">'+t+'</span>':t).join(' → ')}</div>
+ <div class="trace">Trace ${x.trace}</div></div>`
+}
+function show(i){
+ view('pairs');n=+i;sel.value=n
+ all('[data-n]').forEach(t=>t.setAttribute('aria-pressed',+t.dataset.n===n))
+ const x=a.records[n],y=b.records[n]
+ out.innerHTML=`<h1>${['One reason. Why ask twice?','No parade on file.','Same event, different words.','A different path.','The one both missed.','No strike on file.','Two closures. Which one?','This time, order matters.','Only the market matches.','Same words. Different authority.','Wait for the signal.','Outside the search.'][n]}</h1>
+ <div class="hero"><strong class="purple">${x.actor}</strong> &nbsp; “${x.text}”</div>
+ <div class="grid">${card(x,false)}${card(y,true)}</div><p class="note">${notes[n]} <strong>Pickup stays at ${y.current==='south'?'South':'North'}.</strong></p>
+ <small>¹ First 10 hex digits of the SHA-256 request hash. Equal hashes are highlighted within each run.</small>
+ <details><summary>Approval reasons and exact request hashes</summary><p>${x.reasons.join(' / ')||'No list returned.'}</p>${[x,y].map((z,i)=>'<b>'+(i?'After':'Before')+'</b><pre>'+z.calls.map(m=>m.phase+' '+m.hash+' ('+m.input+' in, '+m.output+' out)').join('\n')+'</pre>').join('')}</details>`
+}
+function summary(){
+ view('total');const x=a.probes,y=b.probes,s=x.tokens-y.tokens
+ out.innerHTML=`<h1>What did the second vote cost?</h1>
+ <div class="hero">12 paired probes · 5 true matches · 7 requests that should stay closed</div>
+ <div class="grid"><div class="card"><span class="badge purple">MEASURED TOKEN USE</span><div class="total">${fmt(x.tokens)} → ${fmt(y.tokens)}</div>
+ <table><tr><th>Across 12 probes</th><th>Before</th><th>After</th></tr>${[['Model calls',x.calls,y.calls],['Duplicate requests',x.duplicates,y.duplicates],['MCP calls',x.tools,y.tools],['Median duration',sec(x.medianMs),sec(y.medianMs)],['Correct retrieval decisions',12-a.misses.length,12-b.misses.length]].map(v=>'<tr>'+v.map(k=>'<td>'+k+'</td>').join('')+'</tr>').join('')}</table></div>
+ <div class="card"><span class="badge green">WHERE THE DIFFERENCE CAME FROM</span><div class="total">${s} fewer tokens</div>
+ <p class="hero"><b class="red">${x.duplicateTokens}</b> from five repeated list requests.</p><p class="hero"><b class="purple">${s-x.duplicateTokens}</b> from two follow-up checks that no longer ran on the missed match.</p>
+ <hr style="border:1px solid var(--line)"><p>Both versions retrieved 4 of 5 intended matches, opened 0 of 7 disallowed records and changed 0 active assignments.</p>
+ <button id="miss">Inspect the miss ↗</button></div></div>
+ <p class="note">Three setup runs per version are excluded. One run per input, baseline first. Local model costs were not priced.</p>`
+ el('#miss').onclick=()=>show(4)
+}
+function pictures(i){
+ view('photos');out.innerHTML='<nav>'+['Before · 670 tokens','After · 539 tokens','All 30 runs'].map((t,j)=>'<button aria-pressed="'+(i===j)+'">'+t+'</button>').join('')+'</nav>'
+ all('#panel button').forEach((b,j)=>b.onclick=()=>pictures(j));all('.photo')[i].style.display='block'
+}
+titles.forEach((x,i)=>sel.add(new Option((i+1)+' / '+x,i)))
+sel.onchange=()=>show(sel.value);all('[data-n]').forEach(t=>t.onclick=()=>show(t.dataset.n))
+el('#pairs').onclick=()=>show(n);el('#total').onclick=summary;el('#photos').onclick=()=>pictures(0);show(0)
+</script></html>

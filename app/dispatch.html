@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShiftProof · Pantry dispatch</title>
+<meta name="theme-color" content="#103937">
+<link rel="stylesheet" href="/dispatch.css">
+</head>
+<body>
+<header class="mast">
+ <a href="#compare" class="brand"><span class="logo">S</span>ShiftProof</a>
+ <nav aria-label="Workflow">
+  <a href="#compare">Compare senders</a><a href="#desk">Shift desk</a><a href="#matrix">Matrix room</a><a href="#sources">Past decisions</a><a href="/recorded">Recorded shift</a>
+ </nav>
+ <span class="kicker" id="mode"></span>
+</header>
+<main>
+ <div role="status" id="notice" hidden></div>
+ <section id="compare" class="view" hidden>
+  <div class="row between heading">
+   <div><div class="eyebrow">Food pantry <i></i> Dispatch control</div>
+    <h1>Can the driver still use the North slip?</h1></div>
+   <a href="/slip" class="secondary btn live">Check a slip ↗</a>
+  </div>
+  <div class="quote"><span class="eyebrow" id="pair-caption">One message · Two senders</span><p id="pair-text"></p></div>
+  <div id="cards"></div>
+  <section class="box live" id="experiment">
+   <form id="pair-form">
+    <label class="label" for="pair-input">Try your own wording · Simulated senders</label>
+    <div class="row line"><input id="pair-input" maxlength="600" required value="Switch the pickup to South. North is canceled."><button id="compare-both">Compare both senders</button></div>
+    <p class="subtle">Two independent OpenClaw turns start from the same North instruction. Only Maya can authorize a change.</p>
+   </form>
+  </section>
+  <section class="box replay">
+   <div class="row between"><strong>Compare other recorded messages</strong><span id="more" class="row"></span></div>
+   <p class="subtle">These are saved local runs. To send new text, start the connected reviewer in the README.</p>
+  </section>
+  <div class="path row between"><a href="#sources" id="try-history">Same request, different history →</a><p id="follow-note">What if Maya cancels the replacement too?</p><a href="#desk" id="follow">Follow one shift →</a></div>
+ </section>
+ <section id="desk" class="view" hidden></section>
+ <section id="matrix" class="view" hidden></section>
+ <section id="sources" class="view" hidden></section>
+ <section id="checks" class="view" hidden></section>
+ <section id="study" class="view" hidden></section>
+</main>
+<dialog id="panel" aria-labelledby="panel-title">
+ <div class="row between dialog-top"><h2 id="panel-title"></h2><button class="secondary" id="close">Close ×</button></div>
+ <div id="content"></div>
+</dialog>
+<footer><span id="disclosure">Fictional data · No external dispatch</span><span>OpenClaw Gateway &nbsp;/&nbsp; MCP &nbsp;/&nbsp; Local Qwen</span></footer>
+<script type="application/json" id="archive">null</script>
+<script type="module" src="/dispatch.mjs"></script>
+</body></html>

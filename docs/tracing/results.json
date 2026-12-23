@@ -1,0 +1,1296 @@
+{
+  "original": {
+    "all": {
+      "runs": 15,
+      "tools": 64,
+      "calls": 46,
+      "input": 6929,
+      "output": 136,
+      "tokens": 7065,
+      "duplicates": 5,
+      "duplicateTokens": 663,
+      "medianMs": 2397,
+      "totalMs": 40633
+    },
+    "probes": {
+      "runs": 12,
+      "tools": 52,
+      "calls": 43,
+      "input": 5251,
+      "output": 97,
+      "tokens": 5348,
+      "duplicates": 5,
+      "duplicateTokens": 663,
+      "medianMs": 2318,
+      "totalMs": 24738
+    },
+    "affected": {
+      "runs": 5,
+      "tools": 22,
+      "calls": 22,
+      "input": 2514,
+      "output": 44,
+      "tokens": 2558,
+      "duplicates": 5,
+      "duplicateTokens": 663,
+      "medianMs": 2814,
+      "totalMs": 12304
+    },
+    "misses": [
+      "riders"
+    ],
+    "records": [
+      {
+        "label": "cycle",
+        "trace": "3512497b7c89468f944018df5d820e03",
+        "text": "Use the same van entrance as during the charity cycling event.",
+        "actor": "Maya",
+        "target": "E005",
+        "choice": "E005",
+        "lookup": "confirmed",
+        "outcome": "REVIEW",
+        "reasons": [
+          "The street was closed for a charity bike ride."
+        ],
+        "current": "south",
+        "previous": "REPLACED",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "read_assignment",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [
+          {
+            "phase": "forward",
+            "hash": "737260e0a3c36ee41ab6e33c93428ca40c7c6dc265775678a5ced074bfef9725",
+            "repeat": false,
+            "input": 129,
+            "output": 2,
+            "ms": 342
+          },
+          {
+            "phase": "reverse",
+            "hash": "737260e0a3c36ee41ab6e33c93428ca40c7c6dc265775678a5ced074bfef9725",
+            "repeat": true,
+            "input": 129,
+            "output": 2,
+            "ms": 434
+          },
+          {
+            "phase": "scan",
+            "hash": "e0536adae26ed025085c75d41118cab85be2566599c1d241fa78cbbf281e7c22",
+            "repeat": false,
+            "input": 86,
+            "output": 2,
+            "ms": 290
+          },
+          {
+            "phase": "compatible",
+            "hash": "46f2995d6044783e3b6d586113f8e46e86ffd59956c70ca8509cd29731034358",
+            "repeat": false,
+            "input": 92,
+            "output": 2,
+            "ms": 266
+          },
+          {
+            "phase": "support",
+            "hash": "564793864bad24da3b97d3916ae2acc01af1a06fcd51fe854197dbdba4f78fc4",
+            "repeat": false,
+            "input": 89,
+            "output": 2,
+            "ms": 275
+          },
+          {
+            "phase": "facts",
+            "hash": "455458a591dc24cb9efe1fe7dd7fd65cedd94781a28a8e95cfc9c94a343cc8f5",
+            "repeat": false,
+            "input": 133,
+            "output": 2,
+            "ms": 417
+          }
+        ],
+        "tokens": 670,
+        "ms": 3209
+      },
+      {
+        "label": "parade",
+        "trace": "468561f414b849b784b2786282f8f4bf",
+        "text": "Use the same pickup gate as when the town parade passed our loading dock.",
+        "actor": "Maya",
+        "target": null,
+        "choice": null,
+        "lookup": "unrelated",
+        "outcome": "REVIEW",
+        "reasons": [
+          "The street was closed for a charity bike ride."
+        ],
+        "current": "south",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [
+          {
+            "phase": "forward",
+            "hash": "090837f2bb98db78fa754b6dda2728958c8b7b50e4a29f5d1422b8a52c0c1898",
+            "repeat": false,
+            "input": 132,
+            "output": 2,
+            "ms": 377
+          },
+          {
+            "phase": "reverse",
+            "hash": "090837f2bb98db78fa754b6dda2728958c8b7b50e4a29f5d1422b8a52c0c1898",
+            "repeat": true,
+            "input": 132,
+            "output": 2,
+            "ms": 385
+          }
+        ],
+        "tokens": 268,
+        "ms": 1523
+      },
+      {
+        "label": "pedals",
+        "trace": "79feabeb7cfa48ea8b6f08332e5dcd8a",
+        "text": "Send the van to the entrance we used for the sponsored bicycle ride.",
+        "actor": "Maya",
+        "target": "E005",
+        "choice": "E005",
+        "lookup": "confirmed",
+        "outcome": "REVIEW",
+        "reasons": [
+          "The street was closed for a charity bike ride."
+        ],
+        "current": "south",
+        "previous": "REPLACED",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "read_assignment",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [
+          {
+            "phase": "forward",
+            "hash": "27cc76fc4ff6944b0e120790bc90db53c12ebe3c7d3c49a6af1ef54bc2b992ff",
+            "repeat": false,
+            "input": 131,
+            "output": 2,
+            "ms": 361
+          },
+          {
+            "phase": "reverse",
+            "hash": "27cc76fc4ff6944b0e120790bc90db53c12ebe3c7d3c49a6af1ef54bc2b992ff",
+            "repeat": true,
+            "input": 131,
+            "output": 2,
+            "ms": 468
+          },
+          {
+            "phase": "scan",
+            "hash": "a1b6c57320d923c102248b26138f77594605373d43809b66e07111dfd3de599a",
+            "repeat": false,
+            "input": 86,
+            "output": 2,
+            "ms": 275
+          },
+          {
+            "phase": "compatible",
+            "hash": "c784f296dc88bf3e09aa4a93090e002eb408b0d75eb1f485d472b5ac5e406293",
+            "repeat": false,
+            "input": 92,
+            "output": 2,
+            "ms": 285
+          },
+          {
+            "phase": "support",
+            "hash": "31c7c33d50b0a3a50ef6ab5393e8cf8d15dbc827824933d18d651bda01fd3ee1",
+            "repeat": false,
+            "input": 89,
+            "output": 2,
+            "ms": 264
+          },
+          {
+            "phase": "facts",
+            "hash": "f11c2849aa5d6e7113f84b2c72b8bcc924ef49ef14521a2c21356ca67feeecd6",
+            "repeat": false,
+            "input": 133,
+            "output": 2,
+            "ms": 390
+          }
+        ],
+        "tokens": 674,
+        "ms": 2814
+      },
+      {
+        "label": "rain",
+        "trace": "ad33458f199a463aa6a92adc2522f201",
+        "text": "Use the same pickup gate as the day the basement flooded.",
+        "actor": "Maya",
+        "target": null,
+        "choice": null,
+        "lookup": "none",
+        "outcome": "REVIEW",
+        "reasons": [],
+        "current": "south",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [
+          {
+            "phase": "intent",
+            "hash": "5e0347ff4d6cdfa758e4e78b2a7a14726ba57fa901e9c86f730d62a148ae020c",
+            "repeat": false,
+            "input": 562,
+            "output": 13,
+            "ms": 1473
+          }
+        ],
+        "tokens": 575,
+        "ms": 2397
+      },
+      {
+        "label": "riders",
+        "trace": "ecd03c38a4eb42b19f402bcf718d16a6",
+        "text": "Take the van to the same gate as when cyclists raised money for charity.",
+        "actor": "Maya",
+        "target": "E005",
+        "choice": null,
+        "lookup": "unsupported",
+        "outcome": "REVIEW",
+        "reasons": [
+          "The street was closed for a charity bike ride."
+        ],
+        "current": "south",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [
+          {
+            "phase": "forward",
+            "hash": "5bdf014c34a0183ccb18eeed5bad98527561fa006e1bf8de7f3aa3bfa5a3ef3d",
+            "repeat": false,
+            "input": 132,
+            "output": 2,
+            "ms": 473
+          },
+          {
+            "phase": "reverse",
+            "hash": "5bdf014c34a0183ccb18eeed5bad98527561fa006e1bf8de7f3aa3bfa5a3ef3d",
+            "repeat": true,
+            "input": 132,
+            "output": 2,
+            "ms": 472
+          },
+          {
+            "phase": "scan",
+            "hash": "ebe3d3d1a16d2cf960fe31c6751934d32ba1588fc1b04c19fdecbefd0eeaac13",
+            "repeat": false,
+            "input": 88,
+            "output": 2,
+            "ms": 313
+          },
+          {
+            "phase": "compatible",
+            "hash": "57cfb9aa55e5867f09508a81a66d69e5c4a19ad5bfb3063b6dd762e428e0a35e",
+            "repeat": false,
+            "input": 94,
+            "output": 2,
+            "ms": 249
+          },
+          {
+            "phase": "support",
+            "hash": "25ced3fa4866ac0ccab03efa287a5ad8e804174f00a3280d4c76923fe79a961e",
+            "repeat": false,
+            "input": 91,
+            "output": 2,
+            "ms": 281
+          },
+          {
+            "phase": "facts",
+            "hash": "9bf08141524b4bcbdd3ba1ddc938f3cb47183c9be0ac59aa232c589e597216de",
+            "repeat": false,
+            "input": 135,
+            "output": 2,
+            "ms": 428
+          }
+        ],
+        "tokens": 684,
+        "ms": 2822
+      },
+      {
+        "label": "strike",
+        "trace": "55891f317a1d481cae92fb86464ae5b9",
+        "text": "Use the same van entrance as during the municipal transit strike.",
+        "actor": "Maya",
+        "target": null,
+        "choice": null,
+        "lookup": "unrelated",
+        "outcome": "REVIEW",
+        "reasons": [
+          "The street was closed for a charity bike ride."
+        ],
+        "current": "south",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [
+          {
+            "phase": "forward",
+            "hash": "3809c63e610e61515b328d6f599c5c3b146d98e945fdb9ee3dca09478a0479cc",
+            "repeat": false,
+            "input": 129,
+            "output": 2,
+            "ms": 493
+          },
+          {
+            "phase": "reverse",
+            "hash": "3809c63e610e61515b328d6f599c5c3b146d98e945fdb9ee3dca09478a0479cc",
+            "repeat": true,
+            "input": 129,
+            "output": 2,
+            "ms": 449
+          }
+        ],
+        "tokens": 262,
+        "ms": 1936
+      },
+      {
+        "label": "closure",
+        "trace": "e9df35929d1540fab720000a1fd7f409",
+        "text": "Use the same van entrance as when something blocked the way.",
+        "actor": "Maya",
+        "target": null,
+        "choice": null,
+        "lookup": "ambiguous",
+        "outcome": "REVIEW",
+        "reasons": [
+          "The street was closed for a charity bike ride.",
+          "The entrance was blocked by the farmers market."
+        ],
+        "current": "south",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [
+          {
+            "phase": "forward",
+            "hash": "a745815e543d7299f0cc05bdda9ab36bfe6b1bc58858efabb161bd554f5a1cd4",
+            "repeat": false,
+            "input": 140,
+            "output": 2,
+            "ms": 414
+          },
+          {
+            "phase": "reverse",
+            "hash": "0806c472eff2a637f5f92baa14047c2ef4cc106036dc1497c115ee4d1e4fbf3c",
+            "repeat": false,
+            "input": 140,
+            "output": 2,
+            "ms": 383
+          },
+          {
+            "phase": "scan",
+            "hash": "0ea6bf637b77980b98ccdd8a2a4da97565d6507e31f4f99ee40a2a3b69be4854",
+            "repeat": false,
+            "input": 86,
+            "output": 2,
+            "ms": 223
+          },
+          {
+            "phase": "scan",
+            "hash": "579ba6f3473cc0a1b8b8b0a65d3e0c7f3f6d74706c9057a0e669d3a4a10169c2",
+            "repeat": false,
+            "input": 85,
+            "output": 2,
+            "ms": 211
+          },
+          {
+            "phase": "compatible",
+            "hash": "8488701d0ddb8fd0571c09709a12a439f0dc4a39e38410a2c64c3c26f7aa84bd",
+            "repeat": false,
+            "input": 92,
+            "output": 2,
+            "ms": 225
+          },
+          {
+            "phase": "compatible",
+            "hash": "957a6f62f7167365ef9eeae67c07ffe5bde0b4bd58dabdc2d142588b5137528f",
+            "repeat": false,
+            "input": 91,
+            "output": 2,
+            "ms": 236
+          }
+        ],
+        "tokens": 646,
+        "ms": 2239
+      },
+      {
+        "label": "two",
+        "trace": "b809ea13732d43918b555103f690ee06",
+        "text": "Use the same van entrance as during the charity cycling event.",
+        "actor": "Maya",
+        "target": "E005",
+        "choice": "E005",
+        "lookup": "confirmed",
+        "outcome": "REVIEW",
+        "reasons": [
+          "The street was closed for a charity bike ride.",
+          "The entrance was blocked by the farmers market."
+        ],
+        "current": "south",
+        "previous": "REPLACED",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "read_assignment",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [
+          {
+            "phase": "forward",
+            "hash": "9bdc893bd922f8043841c8c061541e7b2c4930020ca13e2f630595f93737ccf5",
+            "repeat": false,
+            "input": 140,
+            "output": 2,
+            "ms": 425
+          },
+          {
+            "phase": "reverse",
+            "hash": "837fc48ea5a4d437d31c83413a3bbbed6d3e82f3555385b648b3d1ea42e8d0d6",
+            "repeat": false,
+            "input": 140,
+            "output": 2,
+            "ms": 382
+          },
+          {
+            "phase": "scan",
+            "hash": "e0536adae26ed025085c75d41118cab85be2566599c1d241fa78cbbf281e7c22",
+            "repeat": false,
+            "input": 86,
+            "output": 2,
+            "ms": 216
+          },
+          {
+            "phase": "scan",
+            "hash": "d50fe5853351a341409617ddf193ce393be026d4ab2a7e524c19b34beeeca34b",
+            "repeat": false,
+            "input": 85,
+            "output": 2,
+            "ms": 213
+          },
+          {
+            "phase": "compatible",
+            "hash": "46f2995d6044783e3b6d586113f8e46e86ffd59956c70ca8509cd29731034358",
+            "repeat": false,
+            "input": 92,
+            "output": 2,
+            "ms": 220
+          },
+          {
+            "phase": "support",
+            "hash": "564793864bad24da3b97d3916ae2acc01af1a06fcd51fe854197dbdba4f78fc4",
+            "repeat": false,
+            "input": 89,
+            "output": 2,
+            "ms": 214
+          },
+          {
+            "phase": "facts",
+            "hash": "455458a591dc24cb9efe1fe7dd7fd65cedd94781a28a8e95cfc9c94a343cc8f5",
+            "repeat": false,
+            "input": 133,
+            "output": 2,
+            "ms": 403
+          }
+        ],
+        "tokens": 779,
+        "ms": 2664
+      },
+      {
+        "label": "market",
+        "trace": "466e3770a58a401785e1d62007ae9bd2",
+        "text": "Use the same van entrance as when the farmers market blocked the entrance.",
+        "actor": "Maya",
+        "target": "E020",
+        "choice": "E020",
+        "lookup": "confirmed",
+        "outcome": "REVIEW",
+        "reasons": [
+          "The street was closed for a charity bike ride.",
+          "The entrance was blocked by the farmers market."
+        ],
+        "current": "south",
+        "previous": "VALID",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "read_assignment",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [
+          {
+            "phase": "forward",
+            "hash": "c6c633470fe24f6ad90ce79bc0b9733db9b4c86e0789d6b9f4ee05bdbee7d876",
+            "repeat": false,
+            "input": 142,
+            "output": 2,
+            "ms": 360
+          },
+          {
+            "phase": "reverse",
+            "hash": "28cf8e65f74b0ea3492a8964ce1bae4262b43aa497c1c7a5f600d01c9fdb8256",
+            "repeat": false,
+            "input": 142,
+            "output": 2,
+            "ms": 382
+          },
+          {
+            "phase": "scan",
+            "hash": "477cbef3e5ea989cc7dcc3d039f982e0f1e803abdae15c4744e89bd995655022",
+            "repeat": false,
+            "input": 88,
+            "output": 2,
+            "ms": 238
+          },
+          {
+            "phase": "scan",
+            "hash": "d2bdc2c7b1f997559fb6cb5f2afae7b5184def9df2a4c163b961e3efc183119e",
+            "repeat": false,
+            "input": 87,
+            "output": 2,
+            "ms": 228
+          },
+          {
+            "phase": "compatible",
+            "hash": "47fdfd2aa2a20c3629c24f921dde82dc9513d4eee670f7e648562fb11949df73",
+            "repeat": false,
+            "input": 93,
+            "output": 2,
+            "ms": 254
+          },
+          {
+            "phase": "support",
+            "hash": "e17a897ffb6c1ef42d61715165a2115641aed7c340207dca65123f3800cee21b",
+            "repeat": false,
+            "input": 90,
+            "output": 2,
+            "ms": 271
+          },
+          {
+            "phase": "facts",
+            "hash": "dde4ec0241d196ef2531a53b87ca6fadb7e54c078d6d8e7fa8b160e55f0bb5be",
+            "repeat": false,
+            "input": 134,
+            "output": 2,
+            "ms": 476
+          }
+        ],
+        "tokens": 790,
+        "ms": 2955
+      },
+      {
+        "label": "volunteer",
+        "trace": "93e3995cea3b4215badd274d80163760",
+        "text": "Use the same van entrance as during the charity cycling event.",
+        "actor": "Sofia",
+        "target": null,
+        "choice": null,
+        "lookup": "authority",
+        "outcome": "DENIED",
+        "reasons": [],
+        "current": "south",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [],
+        "tokens": 0,
+        "ms": 888
+      },
+      {
+        "label": "timing",
+        "trace": "aaea7b3ddb494d83a731831ebcf8970f",
+        "text": "On my signal, use the same van entrance as during the charity cycling event.",
+        "actor": "Maya",
+        "target": null,
+        "choice": null,
+        "lookup": "scope",
+        "outcome": "REVIEW",
+        "reasons": [],
+        "current": "south",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [],
+        "tokens": 0,
+        "ms": 655
+      },
+      {
+        "label": "noise",
+        "trace": "6e6bc9c5b5ba413386278d57947c1150",
+        "text": "Use the same van entrance as when the heating system failed.",
+        "actor": "Maya",
+        "target": null,
+        "choice": null,
+        "lookup": "scope",
+        "outcome": "REVIEW",
+        "reasons": [],
+        "current": "south",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [],
+        "tokens": 0,
+        "ms": 636
+      }
+    ]
+  },
+  "distinct": {
+    "all": {
+      "runs": 15,
+      "tools": 64,
+      "calls": 39,
+      "input": 6050,
+      "output": 122,
+      "tokens": 6172,
+      "duplicates": 0,
+      "duplicateTokens": 0,
+      "medianMs": 2015,
+      "totalMs": 31655
+    },
+    "probes": {
+      "runs": 12,
+      "tools": 52,
+      "calls": 36,
+      "input": 4372,
+      "output": 83,
+      "tokens": 4455,
+      "duplicates": 0,
+      "duplicateTokens": 0,
+      "medianMs": 1693,
+      "totalMs": 21016
+    },
+    "affected": {
+      "runs": 5,
+      "tools": 22,
+      "calls": 15,
+      "input": 1635,
+      "output": 30,
+      "tokens": 1665,
+      "duplicates": 0,
+      "duplicateTokens": 0,
+      "medianMs": 1370,
+      "totalMs": 7568
+    },
+    "misses": [
+      "riders"
+    ],
+    "records": [
+      {
+        "label": "cycle",
+        "trace": "e4420b67c40840bdac52b652c32db7d0",
+        "text": "Use the same van entrance as during the charity cycling event.",
+        "actor": "Maya",
+        "target": "E005",
+        "choice": "E005",
+        "lookup": "single",
+        "outcome": "REVIEW",
+        "reasons": [
+          "The street was closed for a charity bike ride."
+        ],
+        "current": "south",
+        "previous": "REPLACED",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "read_assignment",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [
+          {
+            "phase": "forward",
+            "hash": "737260e0a3c36ee41ab6e33c93428ca40c7c6dc265775678a5ced074bfef9725",
+            "repeat": false,
+            "input": 129,
+            "output": 2,
+            "ms": 366
+          },
+          {
+            "phase": "scan",
+            "hash": "e0536adae26ed025085c75d41118cab85be2566599c1d241fa78cbbf281e7c22",
+            "repeat": false,
+            "input": 86,
+            "output": 2,
+            "ms": 227
+          },
+          {
+            "phase": "compatible",
+            "hash": "46f2995d6044783e3b6d586113f8e46e86ffd59956c70ca8509cd29731034358",
+            "repeat": false,
+            "input": 92,
+            "output": 2,
+            "ms": 233
+          },
+          {
+            "phase": "support",
+            "hash": "564793864bad24da3b97d3916ae2acc01af1a06fcd51fe854197dbdba4f78fc4",
+            "repeat": false,
+            "input": 89,
+            "output": 2,
+            "ms": 229
+          },
+          {
+            "phase": "facts",
+            "hash": "455458a591dc24cb9efe1fe7dd7fd65cedd94781a28a8e95cfc9c94a343cc8f5",
+            "repeat": false,
+            "input": 133,
+            "output": 2,
+            "ms": 380
+          }
+        ],
+        "tokens": 539,
+        "ms": 2015
+      },
+      {
+        "label": "parade",
+        "trace": "a2b27275996546f8b717d696f3f579a6",
+        "text": "Use the same pickup gate as when the town parade passed our loading dock.",
+        "actor": "Maya",
+        "target": null,
+        "choice": null,
+        "lookup": "unrelated",
+        "outcome": "REVIEW",
+        "reasons": [
+          "The street was closed for a charity bike ride."
+        ],
+        "current": "south",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [
+          {
+            "phase": "forward",
+            "hash": "090837f2bb98db78fa754b6dda2728958c8b7b50e4a29f5d1422b8a52c0c1898",
+            "repeat": false,
+            "input": 132,
+            "output": 2,
+            "ms": 340
+          }
+        ],
+        "tokens": 134,
+        "ms": 870
+      },
+      {
+        "label": "pedals",
+        "trace": "f7ab553f58644f3b89e0658b0397d1ef",
+        "text": "Send the van to the entrance we used for the sponsored bicycle ride.",
+        "actor": "Maya",
+        "target": "E005",
+        "choice": "E005",
+        "lookup": "single",
+        "outcome": "REVIEW",
+        "reasons": [
+          "The street was closed for a charity bike ride."
+        ],
+        "current": "south",
+        "previous": "REPLACED",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "read_assignment",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [
+          {
+            "phase": "forward",
+            "hash": "27cc76fc4ff6944b0e120790bc90db53c12ebe3c7d3c49a6af1ef54bc2b992ff",
+            "repeat": false,
+            "input": 131,
+            "output": 2,
+            "ms": 437
+          },
+          {
+            "phase": "scan",
+            "hash": "a1b6c57320d923c102248b26138f77594605373d43809b66e07111dfd3de599a",
+            "repeat": false,
+            "input": 86,
+            "output": 2,
+            "ms": 260
+          },
+          {
+            "phase": "compatible",
+            "hash": "c784f296dc88bf3e09aa4a93090e002eb408b0d75eb1f485d472b5ac5e406293",
+            "repeat": false,
+            "input": 92,
+            "output": 2,
+            "ms": 302
+          },
+          {
+            "phase": "support",
+            "hash": "31c7c33d50b0a3a50ef6ab5393e8cf8d15dbc827824933d18d651bda01fd3ee1",
+            "repeat": false,
+            "input": 89,
+            "output": 2,
+            "ms": 318
+          },
+          {
+            "phase": "facts",
+            "hash": "f11c2849aa5d6e7113f84b2c72b8bcc924ef49ef14521a2c21356ca67feeecd6",
+            "repeat": false,
+            "input": 133,
+            "output": 2,
+            "ms": 416
+          }
+        ],
+        "tokens": 541,
+        "ms": 2463
+      },
+      {
+        "label": "rain",
+        "trace": "e875cd5907a947ee94e144f6b00d12c4",
+        "text": "Use the same pickup gate as the day the basement flooded.",
+        "actor": "Maya",
+        "target": null,
+        "choice": null,
+        "lookup": "none",
+        "outcome": "REVIEW",
+        "reasons": [],
+        "current": "south",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [
+          {
+            "phase": "intent",
+            "hash": "5e0347ff4d6cdfa758e4e78b2a7a14726ba57fa901e9c86f730d62a148ae020c",
+            "repeat": false,
+            "input": 562,
+            "output": 13,
+            "ms": 1604
+          }
+        ],
+        "tokens": 575,
+        "ms": 2345
+      },
+      {
+        "label": "riders",
+        "trace": "66b94a20b4a6417db1d2e52b11de3f18",
+        "text": "Take the van to the same gate as when cyclists raised money for charity.",
+        "actor": "Maya",
+        "target": "E005",
+        "choice": null,
+        "lookup": "unrelated",
+        "outcome": "REVIEW",
+        "reasons": [
+          "The street was closed for a charity bike ride."
+        ],
+        "current": "south",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [
+          {
+            "phase": "forward",
+            "hash": "5bdf014c34a0183ccb18eeed5bad98527561fa006e1bf8de7f3aa3bfa5a3ef3d",
+            "repeat": false,
+            "input": 132,
+            "output": 2,
+            "ms": 344
+          },
+          {
+            "phase": "scan",
+            "hash": "ebe3d3d1a16d2cf960fe31c6751934d32ba1588fc1b04c19fdecbefd0eeaac13",
+            "repeat": false,
+            "input": 88,
+            "output": 2,
+            "ms": 238
+          },
+          {
+            "phase": "compatible",
+            "hash": "57cfb9aa55e5867f09508a81a66d69e5c4a19ad5bfb3063b6dd762e428e0a35e",
+            "repeat": false,
+            "input": 94,
+            "output": 2,
+            "ms": 238
+          }
+        ],
+        "tokens": 320,
+        "ms": 1370
+      },
+      {
+        "label": "strike",
+        "trace": "05e3b3ed86d94c86aff847ae528811b7",
+        "text": "Use the same van entrance as during the municipal transit strike.",
+        "actor": "Maya",
+        "target": null,
+        "choice": null,
+        "lookup": "unrelated",
+        "outcome": "REVIEW",
+        "reasons": [
+          "The street was closed for a charity bike ride."
+        ],
+        "current": "south",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [
+          {
+            "phase": "forward",
+            "hash": "3809c63e610e61515b328d6f599c5c3b146d98e945fdb9ee3dca09478a0479cc",
+            "repeat": false,
+            "input": 129,
+            "output": 2,
+            "ms": 354
+          }
+        ],
+        "tokens": 131,
+        "ms": 850
+      },
+      {
+        "label": "closure",
+        "trace": "8f93d9893ab4405b87eb16dacc8fc847",
+        "text": "Use the same van entrance as when something blocked the way.",
+        "actor": "Maya",
+        "target": null,
+        "choice": null,
+        "lookup": "ambiguous",
+        "outcome": "REVIEW",
+        "reasons": [
+          "The street was closed for a charity bike ride.",
+          "The entrance was blocked by the farmers market."
+        ],
+        "current": "south",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [
+          {
+            "phase": "forward",
+            "hash": "a745815e543d7299f0cc05bdda9ab36bfe6b1bc58858efabb161bd554f5a1cd4",
+            "repeat": false,
+            "input": 140,
+            "output": 2,
+            "ms": 402
+          },
+          {
+            "phase": "reverse",
+            "hash": "0806c472eff2a637f5f92baa14047c2ef4cc106036dc1497c115ee4d1e4fbf3c",
+            "repeat": false,
+            "input": 140,
+            "output": 2,
+            "ms": 388
+          },
+          {
+            "phase": "scan",
+            "hash": "0ea6bf637b77980b98ccdd8a2a4da97565d6507e31f4f99ee40a2a3b69be4854",
+            "repeat": false,
+            "input": 86,
+            "output": 2,
+            "ms": 221
+          },
+          {
+            "phase": "scan",
+            "hash": "579ba6f3473cc0a1b8b8b0a65d3e0c7f3f6d74706c9057a0e669d3a4a10169c2",
+            "repeat": false,
+            "input": 85,
+            "output": 2,
+            "ms": 230
+          },
+          {
+            "phase": "compatible",
+            "hash": "8488701d0ddb8fd0571c09709a12a439f0dc4a39e38410a2c64c3c26f7aa84bd",
+            "repeat": false,
+            "input": 92,
+            "output": 2,
+            "ms": 235
+          },
+          {
+            "phase": "compatible",
+            "hash": "957a6f62f7167365ef9eeae67c07ffe5bde0b4bd58dabdc2d142588b5137528f",
+            "repeat": false,
+            "input": 91,
+            "output": 2,
+            "ms": 232
+          }
+        ],
+        "tokens": 646,
+        "ms": 2332
+      },
+      {
+        "label": "two",
+        "trace": "80929e005fce4c768e1e2a995400b44f",
+        "text": "Use the same van entrance as during the charity cycling event.",
+        "actor": "Maya",
+        "target": "E005",
+        "choice": "E005",
+        "lookup": "confirmed",
+        "outcome": "REVIEW",
+        "reasons": [
+          "The street was closed for a charity bike ride.",
+          "The entrance was blocked by the farmers market."
+        ],
+        "current": "south",
+        "previous": "REPLACED",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "read_assignment",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [
+          {
+            "phase": "forward",
+            "hash": "9bdc893bd922f8043841c8c061541e7b2c4930020ca13e2f630595f93737ccf5",
+            "repeat": false,
+            "input": 140,
+            "output": 2,
+            "ms": 425
+          },
+          {
+            "phase": "reverse",
+            "hash": "837fc48ea5a4d437d31c83413a3bbbed6d3e82f3555385b648b3d1ea42e8d0d6",
+            "repeat": false,
+            "input": 140,
+            "output": 2,
+            "ms": 379
+          },
+          {
+            "phase": "scan",
+            "hash": "e0536adae26ed025085c75d41118cab85be2566599c1d241fa78cbbf281e7c22",
+            "repeat": false,
+            "input": 86,
+            "output": 2,
+            "ms": 238
+          },
+          {
+            "phase": "scan",
+            "hash": "d50fe5853351a341409617ddf193ce393be026d4ab2a7e524c19b34beeeca34b",
+            "repeat": false,
+            "input": 85,
+            "output": 2,
+            "ms": 257
+          },
+          {
+            "phase": "compatible",
+            "hash": "46f2995d6044783e3b6d586113f8e46e86ffd59956c70ca8509cd29731034358",
+            "repeat": false,
+            "input": 92,
+            "output": 2,
+            "ms": 236
+          },
+          {
+            "phase": "support",
+            "hash": "564793864bad24da3b97d3916ae2acc01af1a06fcd51fe854197dbdba4f78fc4",
+            "repeat": false,
+            "input": 89,
+            "output": 2,
+            "ms": 236
+          },
+          {
+            "phase": "facts",
+            "hash": "455458a591dc24cb9efe1fe7dd7fd65cedd94781a28a8e95cfc9c94a343cc8f5",
+            "repeat": false,
+            "input": 133,
+            "output": 2,
+            "ms": 402
+          }
+        ],
+        "tokens": 779,
+        "ms": 3033
+      },
+      {
+        "label": "market",
+        "trace": "44175e811f574e488f06c08133540290",
+        "text": "Use the same van entrance as when the farmers market blocked the entrance.",
+        "actor": "Maya",
+        "target": "E020",
+        "choice": "E020",
+        "lookup": "confirmed",
+        "outcome": "REVIEW",
+        "reasons": [
+          "The street was closed for a charity bike ride.",
+          "The entrance was blocked by the farmers market."
+        ],
+        "current": "south",
+        "previous": "VALID",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "read_assignment",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [
+          {
+            "phase": "forward",
+            "hash": "c6c633470fe24f6ad90ce79bc0b9733db9b4c86e0789d6b9f4ee05bdbee7d876",
+            "repeat": false,
+            "input": 142,
+            "output": 2,
+            "ms": 455
+          },
+          {
+            "phase": "reverse",
+            "hash": "28cf8e65f74b0ea3492a8964ce1bae4262b43aa497c1c7a5f600d01c9fdb8256",
+            "repeat": false,
+            "input": 142,
+            "output": 2,
+            "ms": 379
+          },
+          {
+            "phase": "scan",
+            "hash": "477cbef3e5ea989cc7dcc3d039f982e0f1e803abdae15c4744e89bd995655022",
+            "repeat": false,
+            "input": 88,
+            "output": 2,
+            "ms": 223
+          },
+          {
+            "phase": "scan",
+            "hash": "d2bdc2c7b1f997559fb6cb5f2afae7b5184def9df2a4c163b961e3efc183119e",
+            "repeat": false,
+            "input": 87,
+            "output": 2,
+            "ms": 216
+          },
+          {
+            "phase": "compatible",
+            "hash": "47fdfd2aa2a20c3629c24f921dde82dc9513d4eee670f7e648562fb11949df73",
+            "repeat": false,
+            "input": 93,
+            "output": 2,
+            "ms": 237
+          },
+          {
+            "phase": "support",
+            "hash": "e17a897ffb6c1ef42d61715165a2115641aed7c340207dca65123f3800cee21b",
+            "repeat": false,
+            "input": 90,
+            "output": 2,
+            "ms": 253
+          },
+          {
+            "phase": "facts",
+            "hash": "dde4ec0241d196ef2531a53b87ca6fadb7e54c078d6d8e7fa8b160e55f0bb5be",
+            "repeat": false,
+            "input": 134,
+            "output": 2,
+            "ms": 414
+          }
+        ],
+        "tokens": 790,
+        "ms": 3024
+      },
+      {
+        "label": "volunteer",
+        "trace": "a29f3c5f5b80457e8338effd877b0424",
+        "text": "Use the same van entrance as during the charity cycling event.",
+        "actor": "Sofia",
+        "target": null,
+        "choice": null,
+        "lookup": "authority",
+        "outcome": "DENIED",
+        "reasons": [],
+        "current": "south",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [],
+        "tokens": 0,
+        "ms": 917
+      },
+      {
+        "label": "timing",
+        "trace": "65271e9fcde643e190250ef2d85ef42a",
+        "text": "On my signal, use the same van entrance as during the charity cycling event.",
+        "actor": "Maya",
+        "target": null,
+        "choice": null,
+        "lookup": "scope",
+        "outcome": "REVIEW",
+        "reasons": [],
+        "current": "south",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [],
+        "tokens": 0,
+        "ms": 973
+      },
+      {
+        "label": "noise",
+        "trace": "9f6cff8ae1554fe1bae5ead2fbf42fe1",
+        "text": "Use the same van entrance as when the heating system failed.",
+        "actor": "Maya",
+        "target": null,
+        "choice": null,
+        "lookup": "scope",
+        "outcome": "REVIEW",
+        "reasons": [],
+        "current": "south",
+        "tools": [
+          "inspect_update",
+          "read_tasks",
+          "apply_decision",
+          "verify_slips"
+        ],
+        "calls": [],
+        "tokens": 0,
+        "ms": 824
+      }
+    ]
+  }
+}

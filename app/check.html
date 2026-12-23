@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check a slip · ShiftProof</title><link rel="stylesheet" href="/dispatch.css">
+<script defer src="/vendor/jsQR.js"></script><script type="module" src="/check.mjs"></script></head>
+<body class="worker">
+<header class="mast"><a class="brand" href="/"><span class="logo">S</span>ShiftProof</a><span class="kicker">Worker check <i></i> Local sandbox</span></header>
+<main class="worker-main">
+<section class="paper">
+ <div class="row between"><span class="eyebrow">Check before acting</span><button id="refresh" class="quiet">Check again</button></div>
+ <section id="verdict" aria-live="polite" data-state="wait">
+  <div id="state">AWAITING ID</div><h1 id="order">Check a handoff slip</h1><p id="why">Open a saved link, load a QR image or paste the printed ID.</p>
+ </section>
+ <div class="ticket" id="ticket" hidden>
+  <div><span class="eyebrow" id="type"></span><h2 id="instruction"></h2><code id="printed"></code><p class="subtle" id="issued"></p></div>
+  <canvas width="280" height="280" id="qr" aria-label="QR code for this local check"></canvas>
+ </div>
+ <div id="chain"></div>
+ <div class="row" id="buttons" hidden><button id="download">Save slip PNG</button><button class="secondary" id="copy">Copy check link</button><button class="quiet" id="print">Print</button></div>
+ <p id="checked" class="subtle" role="status"></p>
+</section>
+<section class="scan">
+ <form id="scan"><label class="label" for="input">Slip ID or local check link</label>
+ <div class="row line"><input id="input" required autocomplete="off" placeholder="Paste the slip ID"><button type="submit">Check slip</button></div></form>
+ <input type="file" id="picture" accept="image/png,image/jpeg" hidden>
+ <button class="secondary" id="load">Load QR image</button>
+ <p class="subtle">Use this device with the reviewer running. Only the current server lookup can authorize a slip. A printout or screenshot can go stale.</p>
+</section>
+</main></body></html>

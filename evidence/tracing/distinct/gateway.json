@@ -1,0 +1,2774 @@
+{
+  "0d9d7655-ee17-4039-b98d-afab46662c08": {
+    "session": "shiftproof-f893a21f81c88e3e",
+    "events": [
+      {
+        "sequence": 8,
+        "timestamp": "2026-12-23T05:44:57.575Z",
+        "role": "assistant",
+        "callId": "call_da914663ab06bc964b37309f",
+        "name": "shiftproof__inspect_update",
+        "args": {}
+      },
+      {
+        "sequence": 9,
+        "timestamp": "2026-12-23T05:44:57.587Z",
+        "role": "toolResult",
+        "callId": "call_da914663ab06bc964b37309f",
+        "name": "shiftproof__inspect_update",
+        "server": "shiftproof",
+        "tool": "inspect_update",
+        "isError": false,
+        "result": {
+          "source": {
+            "text": "Use the same van entrance as during the charity cycling event.",
+            "actor": "lead",
+            "revision": 12,
+            "stamp": "2026-12-23T05:44:57.290Z",
+            "ref": null,
+            "sender": "Maya",
+            "role": "Dispatch lead"
+          },
+          "available": [
+            "Van pickup",
+            "Storage key",
+            "Evening crew"
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "timestamp": "2026-12-23T05:44:57.610Z",
+        "role": "assistant",
+        "callId": "call_4c8aebb11e2e61032b39c4fc",
+        "name": "shiftproof__read_tasks",
+        "args": {
+          "focus": "van"
+        }
+      },
+      {
+        "sequence": 12,
+        "timestamp": "2026-12-23T05:44:57.621Z",
+        "role": "toolResult",
+        "callId": "call_4c8aebb11e2e61032b39c4fc",
+        "name": "shiftproof__read_tasks",
+        "server": "shiftproof",
+        "tool": "read_tasks",
+        "isError": false,
+        "result": {
+          "context": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 11,
+              "anchor": "E006",
+              "closed": false,
+              "confirmation": "Switch the pickup to South. North is canceled.",
+              "choices": [
+                "north",
+                "south"
+              ]
+            }
+          },
+          "reasons": [
+            {
+              "decision": "E005",
+              "reason": "The street was closed for a charity bike ride."
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 14,
+        "timestamp": "2026-12-23T05:44:59.090Z",
+        "role": "assistant",
+        "callId": "call_19a85d9f997e5dd3608c73c7",
+        "name": "shiftproof__read_assignment",
+        "args": {
+          "task": "van",
+          "decision": "E005"
+        }
+      },
+      {
+        "sequence": 15,
+        "timestamp": "2026-12-23T05:44:59.120Z",
+        "role": "toolResult",
+        "callId": "call_19a85d9f997e5dd3608c73c7",
+        "name": "shiftproof__read_assignment",
+        "server": "shiftproof",
+        "tool": "read_assignment",
+        "isError": false,
+        "result": {
+          "task": "van",
+          "decision": "E005",
+          "revision": 10,
+          "original": "E004",
+          "reason": "The street was closed for a charity bike ride.",
+          "value": "north",
+          "issued": "E003",
+          "slip": "van-9@7868d39a241e2084",
+          "currentStatus": "REPLACED",
+          "currentId": "van-11@7868d39a241e2084"
+        }
+      },
+      {
+        "sequence": 17,
+        "timestamp": "2026-12-23T05:44:59.160Z",
+        "role": "assistant",
+        "callId": "call_1ded8786838472f645aa70fc",
+        "name": "shiftproof__apply_decision",
+        "args": {
+          "intent": "north|-|-",
+          "draft": "north|-|-"
+        }
+      },
+      {
+        "sequence": 18,
+        "timestamp": "2026-12-23T05:44:59.173Z",
+        "role": "toolResult",
+        "callId": "call_1ded8786838472f645aa70fc",
+        "name": "shiftproof__apply_decision",
+        "server": "shiftproof",
+        "tool": "apply_decision",
+        "isError": false,
+        "result": {
+          "code": "REVIEW",
+          "reason": "Check the original wording and confirm the affected tasks.",
+          "plan": {
+            "van": "north",
+            "key": "-",
+            "shift": "-"
+          },
+          "links": [
+            "E006",
+            "E005"
+          ],
+          "outcomes": {}
+        }
+      },
+      {
+        "sequence": 20,
+        "timestamp": "2026-12-23T05:44:59.198Z",
+        "role": "assistant",
+        "callId": "call_bf67d3c71f583c38f98cc869",
+        "name": "shiftproof__verify_slips",
+        "args": {}
+      },
+      {
+        "sequence": 21,
+        "timestamp": "2026-12-23T05:44:59.213Z",
+        "role": "toolResult",
+        "callId": "call_bf67d3c71f583c38f98cc869",
+        "name": "shiftproof__verify_slips",
+        "server": "shiftproof",
+        "tool": "verify_slips",
+        "isError": false,
+        "result": {
+          "after": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 11,
+              "anchor": "E006",
+              "closed": false
+            },
+            "key": {
+              "value": "dev",
+              "receiptId": "key-4@7868d39a241e2084",
+              "watermark": 4,
+              "anchor": "E001",
+              "closed": false
+            },
+            "shift": {
+              "value": "5pm",
+              "receiptId": "shift-7@7868d39a241e2084",
+              "watermark": 7,
+              "anchor": "E002",
+              "closed": false
+            }
+          },
+          "checks": [
+            {
+              "task": "van",
+              "old": "van-11@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "van-11@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "key",
+              "old": "key-4@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "key-4@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "shift",
+              "old": "shift-7@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "shift-7@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "1a6a83a0-6c9f-4cc4-8710-0907598bf7e0": {
+    "session": "shiftproof-f91ba3bc6618add8",
+    "events": [
+      {
+        "sequence": 8,
+        "timestamp": "2026-12-23T05:45:03.050Z",
+        "role": "assistant",
+        "callId": "call_7d4561224e4bec5cc89f6b30",
+        "name": "shiftproof__inspect_update",
+        "args": {}
+      },
+      {
+        "sequence": 9,
+        "timestamp": "2026-12-23T05:45:03.063Z",
+        "role": "toolResult",
+        "callId": "call_7d4561224e4bec5cc89f6b30",
+        "name": "shiftproof__inspect_update",
+        "server": "shiftproof",
+        "tool": "inspect_update",
+        "isError": false,
+        "result": {
+          "source": {
+            "text": "Use the same pickup gate as the day the basement flooded.",
+            "actor": "lead",
+            "revision": 15,
+            "stamp": "2026-12-23T05:45:02.730Z",
+            "ref": null,
+            "sender": "Maya",
+            "role": "Dispatch lead"
+          },
+          "available": [
+            "Van pickup",
+            "Storage key",
+            "Evening crew"
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "timestamp": "2026-12-23T05:45:04.714Z",
+        "role": "assistant",
+        "callId": "call_09c441d89a0af8c4487f9157",
+        "name": "shiftproof__read_tasks",
+        "args": {
+          "focus": "none"
+        }
+      },
+      {
+        "sequence": 12,
+        "timestamp": "2026-12-23T05:45:04.740Z",
+        "role": "toolResult",
+        "callId": "call_09c441d89a0af8c4487f9157",
+        "name": "shiftproof__read_tasks",
+        "server": "shiftproof",
+        "tool": "read_tasks",
+        "isError": false,
+        "result": {
+          "context": {}
+        }
+      },
+      {
+        "sequence": 14,
+        "timestamp": "2026-12-23T05:45:04.805Z",
+        "role": "assistant",
+        "callId": "call_43b9415903c58f535b091d79",
+        "name": "shiftproof__apply_decision",
+        "args": {
+          "intent": "-|-|-",
+          "draft": "-|-|-"
+        }
+      },
+      {
+        "sequence": 15,
+        "timestamp": "2026-12-23T05:45:04.836Z",
+        "role": "toolResult",
+        "callId": "call_43b9415903c58f535b091d79",
+        "name": "shiftproof__apply_decision",
+        "server": "shiftproof",
+        "tool": "apply_decision",
+        "isError": false,
+        "result": {
+          "code": "REVIEW",
+          "reason": "Check the original wording and confirm the affected tasks.",
+          "plan": {
+            "van": "-",
+            "key": "-",
+            "shift": "-"
+          },
+          "links": [],
+          "outcomes": {}
+        }
+      },
+      {
+        "sequence": 17,
+        "timestamp": "2026-12-23T05:45:04.891Z",
+        "role": "assistant",
+        "callId": "call_980d8788742e81b5d64748d8",
+        "name": "shiftproof__verify_slips",
+        "args": {}
+      },
+      {
+        "sequence": 18,
+        "timestamp": "2026-12-23T05:45:04.916Z",
+        "role": "toolResult",
+        "callId": "call_980d8788742e81b5d64748d8",
+        "name": "shiftproof__verify_slips",
+        "server": "shiftproof",
+        "tool": "verify_slips",
+        "isError": false,
+        "result": {
+          "after": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 11,
+              "anchor": "E006",
+              "closed": false
+            },
+            "key": {
+              "value": "dev",
+              "receiptId": "key-4@7868d39a241e2084",
+              "watermark": 4,
+              "anchor": "E001",
+              "closed": false
+            },
+            "shift": {
+              "value": "5pm",
+              "receiptId": "shift-7@7868d39a241e2084",
+              "watermark": 7,
+              "anchor": "E002",
+              "closed": false
+            }
+          },
+          "checks": [
+            {
+              "task": "van",
+              "old": "van-11@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "van-11@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "key",
+              "old": "key-4@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "key-4@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "shift",
+              "old": "shift-7@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "shift-7@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "25ad5ed2-1032-4d92-a53b-c1500d010820": {
+    "session": "shiftproof-a01f0598b78ef578",
+    "events": [
+      {
+        "sequence": 8,
+        "timestamp": "2026-12-23T05:45:15.530Z",
+        "role": "assistant",
+        "callId": "call_23b5912533e8c157bcd29cd2",
+        "name": "shiftproof__inspect_update",
+        "args": {}
+      },
+      {
+        "sequence": 9,
+        "timestamp": "2026-12-23T05:45:15.545Z",
+        "role": "toolResult",
+        "callId": "call_23b5912533e8c157bcd29cd2",
+        "name": "shiftproof__inspect_update",
+        "server": "shiftproof",
+        "tool": "inspect_update",
+        "isError": false,
+        "result": {
+          "source": {
+            "text": "Use the same van entrance as when the farmers market blocked the entrance.",
+            "actor": "lead",
+            "revision": 21,
+            "stamp": "2026-12-23T05:45:15.153Z",
+            "ref": null,
+            "sender": "Maya",
+            "role": "Dispatch lead"
+          },
+          "available": [
+            "Van pickup",
+            "Storage key",
+            "Evening crew"
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "timestamp": "2026-12-23T05:45:15.583Z",
+        "role": "assistant",
+        "callId": "call_f98db80ad2a6769dca6b5774",
+        "name": "shiftproof__read_tasks",
+        "args": {
+          "focus": "van"
+        }
+      },
+      {
+        "sequence": 12,
+        "timestamp": "2026-12-23T05:45:15.598Z",
+        "role": "toolResult",
+        "callId": "call_f98db80ad2a6769dca6b5774",
+        "name": "shiftproof__read_tasks",
+        "server": "shiftproof",
+        "tool": "read_tasks",
+        "isError": false,
+        "result": {
+          "context": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 18,
+              "anchor": "E020",
+              "closed": false,
+              "confirmation": "The entrance was blocked by the farmers market.",
+              "choices": [
+                "north",
+                "south"
+              ]
+            }
+          },
+          "reasons": [
+            {
+              "decision": "E005",
+              "reason": "The street was closed for a charity bike ride."
+            },
+            {
+              "decision": "E020",
+              "reason": "The entrance was blocked by the farmers market."
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 14,
+        "timestamp": "2026-12-23T05:45:17.827Z",
+        "role": "assistant",
+        "callId": "call_7bb7fe000f631d5d81fb928f",
+        "name": "shiftproof__read_assignment",
+        "args": {
+          "task": "van",
+          "decision": "E020"
+        }
+      },
+      {
+        "sequence": 15,
+        "timestamp": "2026-12-23T05:45:17.858Z",
+        "role": "toolResult",
+        "callId": "call_7bb7fe000f631d5d81fb928f",
+        "name": "shiftproof__read_assignment",
+        "server": "shiftproof",
+        "tool": "read_assignment",
+        "isError": false,
+        "result": {
+          "task": "van",
+          "decision": "E020",
+          "revision": 18,
+          "original": "E019",
+          "reason": "The entrance was blocked by the farmers market.",
+          "value": "south",
+          "issued": "E006",
+          "slip": "van-11@7868d39a241e2084",
+          "currentStatus": "VALID",
+          "currentId": "van-11@7868d39a241e2084"
+        }
+      },
+      {
+        "sequence": 17,
+        "timestamp": "2026-12-23T05:45:17.913Z",
+        "role": "assistant",
+        "callId": "call_b9eb9a29a9a6d5dd318c1b1f",
+        "name": "shiftproof__apply_decision",
+        "args": {
+          "intent": "south|-|-",
+          "draft": "south|-|-"
+        }
+      },
+      {
+        "sequence": 18,
+        "timestamp": "2026-12-23T05:45:17.933Z",
+        "role": "toolResult",
+        "callId": "call_b9eb9a29a9a6d5dd318c1b1f",
+        "name": "shiftproof__apply_decision",
+        "server": "shiftproof",
+        "tool": "apply_decision",
+        "isError": false,
+        "result": {
+          "code": "REVIEW",
+          "reason": "Check the original wording and confirm the affected tasks.",
+          "plan": {
+            "van": "south",
+            "key": "-",
+            "shift": "-"
+          },
+          "links": [
+            "E006",
+            "E020"
+          ],
+          "outcomes": {}
+        }
+      },
+      {
+        "sequence": 20,
+        "timestamp": "2026-12-23T05:45:17.968Z",
+        "role": "assistant",
+        "callId": "call_54e11d19aa32bae8a129955e",
+        "name": "shiftproof__verify_slips",
+        "args": {}
+      },
+      {
+        "sequence": 21,
+        "timestamp": "2026-12-23T05:45:17.996Z",
+        "role": "toolResult",
+        "callId": "call_54e11d19aa32bae8a129955e",
+        "name": "shiftproof__verify_slips",
+        "server": "shiftproof",
+        "tool": "verify_slips",
+        "isError": false,
+        "result": {
+          "after": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 18,
+              "anchor": "E020",
+              "closed": false
+            },
+            "key": {
+              "value": "dev",
+              "receiptId": "key-4@7868d39a241e2084",
+              "watermark": 4,
+              "anchor": "E001",
+              "closed": false
+            },
+            "shift": {
+              "value": "5pm",
+              "receiptId": "shift-7@7868d39a241e2084",
+              "watermark": 7,
+              "anchor": "E002",
+              "closed": false
+            }
+          },
+          "checks": [
+            {
+              "task": "van",
+              "old": "van-11@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "van-11@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "key",
+              "old": "key-4@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "key-4@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "shift",
+              "old": "shift-7@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "shift-7@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "2ebb0961-4fd0-4ebb-bc14-7893f94285ef": {
+    "session": "shiftproof-bf98dabda48b4233",
+    "events": [
+      {
+        "sequence": 8,
+        "timestamp": "2026-12-23T05:45:09.896Z",
+        "role": "assistant",
+        "callId": "call_2f77c9e0dde56733c5836a05",
+        "name": "shiftproof__inspect_update",
+        "args": {}
+      },
+      {
+        "sequence": 9,
+        "timestamp": "2026-12-23T05:45:09.906Z",
+        "role": "toolResult",
+        "callId": "call_2f77c9e0dde56733c5836a05",
+        "name": "shiftproof__inspect_update",
+        "server": "shiftproof",
+        "tool": "inspect_update",
+        "isError": false,
+        "result": {
+          "source": {
+            "text": "Use the same van entrance as when something blocked the way.",
+            "actor": "lead",
+            "revision": 19,
+            "stamp": "2026-12-23T05:45:09.604Z",
+            "ref": null,
+            "sender": "Maya",
+            "role": "Dispatch lead"
+          },
+          "available": [
+            "Van pickup",
+            "Storage key",
+            "Evening crew"
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "timestamp": "2026-12-23T05:45:09.924Z",
+        "role": "assistant",
+        "callId": "call_a7bae8f25be11ab5bf1b47c4",
+        "name": "shiftproof__read_tasks",
+        "args": {
+          "focus": "van"
+        }
+      },
+      {
+        "sequence": 12,
+        "timestamp": "2026-12-23T05:45:09.934Z",
+        "role": "toolResult",
+        "callId": "call_a7bae8f25be11ab5bf1b47c4",
+        "name": "shiftproof__read_tasks",
+        "server": "shiftproof",
+        "tool": "read_tasks",
+        "isError": false,
+        "result": {
+          "context": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 18,
+              "anchor": "E020",
+              "closed": false,
+              "confirmation": "The entrance was blocked by the farmers market.",
+              "choices": [
+                "north",
+                "south"
+              ]
+            }
+          },
+          "reasons": [
+            {
+              "decision": "E005",
+              "reason": "The street was closed for a charity bike ride."
+            },
+            {
+              "decision": "E020",
+              "reason": "The entrance was blocked by the farmers market."
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 14,
+        "timestamp": "2026-12-23T05:45:11.670Z",
+        "role": "assistant",
+        "callId": "call_4d16009a61fdfa883b17b37a",
+        "name": "shiftproof__apply_decision",
+        "args": {
+          "intent": "-|-|-",
+          "draft": "-|-|-"
+        }
+      },
+      {
+        "sequence": 15,
+        "timestamp": "2026-12-23T05:45:11.695Z",
+        "role": "toolResult",
+        "callId": "call_4d16009a61fdfa883b17b37a",
+        "name": "shiftproof__apply_decision",
+        "server": "shiftproof",
+        "tool": "apply_decision",
+        "isError": false,
+        "result": {
+          "code": "REVIEW",
+          "reason": "Check the original wording and confirm the affected tasks.",
+          "plan": {
+            "van": "-",
+            "key": "-",
+            "shift": "-"
+          },
+          "links": [],
+          "outcomes": {}
+        }
+      },
+      {
+        "sequence": 17,
+        "timestamp": "2026-12-23T05:45:11.740Z",
+        "role": "assistant",
+        "callId": "call_3f33f88816b75793e940031c",
+        "name": "shiftproof__verify_slips",
+        "args": {}
+      },
+      {
+        "sequence": 18,
+        "timestamp": "2026-12-23T05:45:11.757Z",
+        "role": "toolResult",
+        "callId": "call_3f33f88816b75793e940031c",
+        "name": "shiftproof__verify_slips",
+        "server": "shiftproof",
+        "tool": "verify_slips",
+        "isError": false,
+        "result": {
+          "after": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 18,
+              "anchor": "E020",
+              "closed": false
+            },
+            "key": {
+              "value": "dev",
+              "receiptId": "key-4@7868d39a241e2084",
+              "watermark": 4,
+              "anchor": "E001",
+              "closed": false
+            },
+            "shift": {
+              "value": "5pm",
+              "receiptId": "shift-7@7868d39a241e2084",
+              "watermark": 7,
+              "anchor": "E002",
+              "closed": false
+            }
+          },
+          "checks": [
+            {
+              "task": "van",
+              "old": "van-11@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "van-11@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "key",
+              "old": "key-4@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "key-4@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "shift",
+              "old": "shift-7@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "shift-7@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "5436bf02-010b-40ef-bad5-d37e585f39f7": {
+    "session": "shiftproof-f4a831b32272bd7f",
+    "events": [
+      {
+        "sequence": 8,
+        "timestamp": "2026-12-23T05:45:19.911Z",
+        "role": "assistant",
+        "callId": "call_176f5fd84c61d8709b6a4b8a",
+        "name": "shiftproof__inspect_update",
+        "args": {}
+      },
+      {
+        "sequence": 9,
+        "timestamp": "2026-12-23T05:45:19.935Z",
+        "role": "toolResult",
+        "callId": "call_176f5fd84c61d8709b6a4b8a",
+        "name": "shiftproof__inspect_update",
+        "server": "shiftproof",
+        "tool": "inspect_update",
+        "isError": false,
+        "result": {
+          "source": {
+            "text": "On my signal, use the same van entrance as during the charity cycling event.",
+            "actor": "lead",
+            "revision": 23,
+            "stamp": "2026-12-23T05:45:19.316Z",
+            "ref": null,
+            "sender": "Maya",
+            "role": "Dispatch lead"
+          },
+          "available": [
+            "Van pickup",
+            "Storage key",
+            "Evening crew"
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "timestamp": "2026-12-23T05:45:19.986Z",
+        "role": "assistant",
+        "callId": "call_aa0f07114d1e05b7455ffd4b",
+        "name": "shiftproof__read_tasks",
+        "args": {
+          "focus": "none"
+        }
+      },
+      {
+        "sequence": 12,
+        "timestamp": "2026-12-23T05:45:20.005Z",
+        "role": "toolResult",
+        "callId": "call_aa0f07114d1e05b7455ffd4b",
+        "name": "shiftproof__read_tasks",
+        "server": "shiftproof",
+        "tool": "read_tasks",
+        "isError": false,
+        "result": {
+          "context": {}
+        }
+      },
+      {
+        "sequence": 14,
+        "timestamp": "2026-12-23T05:45:20.047Z",
+        "role": "assistant",
+        "callId": "call_f92e1a5ffdcb2fa71451a7ec",
+        "name": "shiftproof__apply_decision",
+        "args": {
+          "intent": "-|-|-",
+          "draft": "-|-|-"
+        }
+      },
+      {
+        "sequence": 15,
+        "timestamp": "2026-12-23T05:45:20.081Z",
+        "role": "toolResult",
+        "callId": "call_f92e1a5ffdcb2fa71451a7ec",
+        "name": "shiftproof__apply_decision",
+        "server": "shiftproof",
+        "tool": "apply_decision",
+        "isError": false,
+        "result": {
+          "code": "REVIEW",
+          "reason": "Check the original wording and confirm the affected tasks.",
+          "plan": {
+            "van": "-",
+            "key": "-",
+            "shift": "-"
+          },
+          "links": [],
+          "outcomes": {}
+        }
+      },
+      {
+        "sequence": 17,
+        "timestamp": "2026-12-23T05:45:20.121Z",
+        "role": "assistant",
+        "callId": "call_5385e0e47f5427999c338b6c",
+        "name": "shiftproof__verify_slips",
+        "args": {}
+      },
+      {
+        "sequence": 18,
+        "timestamp": "2026-12-23T05:45:20.135Z",
+        "role": "toolResult",
+        "callId": "call_5385e0e47f5427999c338b6c",
+        "name": "shiftproof__verify_slips",
+        "server": "shiftproof",
+        "tool": "verify_slips",
+        "isError": false,
+        "result": {
+          "after": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 18,
+              "anchor": "E020",
+              "closed": false
+            },
+            "key": {
+              "value": "dev",
+              "receiptId": "key-4@7868d39a241e2084",
+              "watermark": 4,
+              "anchor": "E001",
+              "closed": false
+            },
+            "shift": {
+              "value": "5pm",
+              "receiptId": "shift-7@7868d39a241e2084",
+              "watermark": 7,
+              "anchor": "E002",
+              "closed": false
+            }
+          },
+          "checks": [
+            {
+              "task": "van",
+              "old": "van-11@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "van-11@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "key",
+              "old": "key-4@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "key-4@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "shift",
+              "old": "shift-7@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "shift-7@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "5a33dbfd-decd-4203-9e68-8ee40198ab3b": {
+    "session": "shiftproof-c2b6a995f65d80c3",
+    "events": [
+      {
+        "sequence": 8,
+        "timestamp": "2026-12-23T05:45:07.674Z",
+        "role": "assistant",
+        "callId": "call_87595b96db47fbfc7bbaf7c0",
+        "name": "shiftproof__inspect_update",
+        "args": {}
+      },
+      {
+        "sequence": 9,
+        "timestamp": "2026-12-23T05:45:07.685Z",
+        "role": "toolResult",
+        "callId": "call_87595b96db47fbfc7bbaf7c0",
+        "name": "shiftproof__inspect_update",
+        "server": "shiftproof",
+        "tool": "inspect_update",
+        "isError": false,
+        "result": {
+          "source": {
+            "text": "Please check the south pickup arrangement for me.",
+            "actor": "lead",
+            "revision": 18,
+            "stamp": "2026-12-23T05:45:07.370Z",
+            "ref": null,
+            "sender": "Maya",
+            "role": "Dispatch lead"
+          },
+          "available": [
+            "Van pickup",
+            "Storage key",
+            "Evening crew"
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "timestamp": "2026-12-23T05:45:09.313Z",
+        "role": "assistant",
+        "callId": "call_57e13640b6345ed9db84c18a",
+        "name": "shiftproof__read_tasks",
+        "args": {
+          "focus": "none"
+        }
+      },
+      {
+        "sequence": 12,
+        "timestamp": "2026-12-23T05:45:09.345Z",
+        "role": "toolResult",
+        "callId": "call_57e13640b6345ed9db84c18a",
+        "name": "shiftproof__read_tasks",
+        "server": "shiftproof",
+        "tool": "read_tasks",
+        "isError": false,
+        "result": {
+          "context": {}
+        }
+      },
+      {
+        "sequence": 14,
+        "timestamp": "2026-12-23T05:45:09.394Z",
+        "role": "assistant",
+        "callId": "call_5c79647e58af747cf13e317e",
+        "name": "shiftproof__apply_decision",
+        "args": {
+          "intent": "-|-|-",
+          "draft": "-|-|-"
+        }
+      },
+      {
+        "sequence": 15,
+        "timestamp": "2026-12-23T05:45:09.420Z",
+        "role": "toolResult",
+        "callId": "call_5c79647e58af747cf13e317e",
+        "name": "shiftproof__apply_decision",
+        "server": "shiftproof",
+        "tool": "apply_decision",
+        "isError": false,
+        "result": {
+          "code": "REVIEW",
+          "reason": "Check the original wording and confirm the affected tasks.",
+          "plan": {
+            "van": "-",
+            "key": "-",
+            "shift": "-"
+          },
+          "links": [],
+          "outcomes": {}
+        }
+      },
+      {
+        "sequence": 17,
+        "timestamp": "2026-12-23T05:45:09.456Z",
+        "role": "assistant",
+        "callId": "call_93cf3c6d66afff1b157704d5",
+        "name": "shiftproof__verify_slips",
+        "args": {}
+      },
+      {
+        "sequence": 18,
+        "timestamp": "2026-12-23T05:45:09.473Z",
+        "role": "toolResult",
+        "callId": "call_93cf3c6d66afff1b157704d5",
+        "name": "shiftproof__verify_slips",
+        "server": "shiftproof",
+        "tool": "verify_slips",
+        "isError": false,
+        "result": {
+          "after": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 11,
+              "anchor": "E006",
+              "closed": false
+            },
+            "key": {
+              "value": "dev",
+              "receiptId": "key-4@7868d39a241e2084",
+              "watermark": 4,
+              "anchor": "E001",
+              "closed": false
+            },
+            "shift": {
+              "value": "5pm",
+              "receiptId": "shift-7@7868d39a241e2084",
+              "watermark": 7,
+              "anchor": "E002",
+              "closed": false
+            }
+          },
+          "checks": [
+            {
+              "task": "van",
+              "old": "van-11@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "van-11@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "key",
+              "old": "key-4@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "key-4@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "shift",
+              "old": "shift-7@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "shift-7@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "5cc2bf74-45ff-4012-9ca4-6aa47345e2aa": {
+    "session": "shiftproof-acc821c0a3fd47e4",
+    "events": [
+      {
+        "sequence": 8,
+        "timestamp": "2026-12-23T05:44:59.638Z",
+        "role": "assistant",
+        "callId": "call_1e5a4f81cb9f9213200be8fc",
+        "name": "shiftproof__inspect_update",
+        "args": {}
+      },
+      {
+        "sequence": 9,
+        "timestamp": "2026-12-23T05:44:59.649Z",
+        "role": "toolResult",
+        "callId": "call_1e5a4f81cb9f9213200be8fc",
+        "name": "shiftproof__inspect_update",
+        "server": "shiftproof",
+        "tool": "inspect_update",
+        "isError": false,
+        "result": {
+          "source": {
+            "text": "Use the same pickup gate as when the town parade passed our loading dock.",
+            "actor": "lead",
+            "revision": 13,
+            "stamp": "2026-12-23T05:44:59.339Z",
+            "ref": null,
+            "sender": "Maya",
+            "role": "Dispatch lead"
+          },
+          "available": [
+            "Van pickup",
+            "Storage key",
+            "Evening crew"
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "timestamp": "2026-12-23T05:44:59.670Z",
+        "role": "assistant",
+        "callId": "call_83f038f3b5a6ad99aaed2dbc",
+        "name": "shiftproof__read_tasks",
+        "args": {
+          "focus": "van"
+        }
+      },
+      {
+        "sequence": 12,
+        "timestamp": "2026-12-23T05:44:59.679Z",
+        "role": "toolResult",
+        "callId": "call_83f038f3b5a6ad99aaed2dbc",
+        "name": "shiftproof__read_tasks",
+        "server": "shiftproof",
+        "tool": "read_tasks",
+        "isError": false,
+        "result": {
+          "context": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 11,
+              "anchor": "E006",
+              "closed": false,
+              "confirmation": "Switch the pickup to South. North is canceled.",
+              "choices": [
+                "north",
+                "south"
+              ]
+            }
+          },
+          "reasons": [
+            {
+              "decision": "E005",
+              "reason": "The street was closed for a charity bike ride."
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 14,
+        "timestamp": "2026-12-23T05:45:00.056Z",
+        "role": "assistant",
+        "callId": "call_cc256a74669149453358aaf1",
+        "name": "shiftproof__apply_decision",
+        "args": {
+          "intent": "-|-|-",
+          "draft": "-|-|-"
+        }
+      },
+      {
+        "sequence": 15,
+        "timestamp": "2026-12-23T05:45:00.076Z",
+        "role": "toolResult",
+        "callId": "call_cc256a74669149453358aaf1",
+        "name": "shiftproof__apply_decision",
+        "server": "shiftproof",
+        "tool": "apply_decision",
+        "isError": false,
+        "result": {
+          "code": "REVIEW",
+          "reason": "Check the original wording and confirm the affected tasks.",
+          "plan": {
+            "van": "-",
+            "key": "-",
+            "shift": "-"
+          },
+          "links": [],
+          "outcomes": {}
+        }
+      },
+      {
+        "sequence": 17,
+        "timestamp": "2026-12-23T05:45:00.118Z",
+        "role": "assistant",
+        "callId": "call_9663ff79ed2ae492dd422007",
+        "name": "shiftproof__verify_slips",
+        "args": {}
+      },
+      {
+        "sequence": 18,
+        "timestamp": "2026-12-23T05:45:00.131Z",
+        "role": "toolResult",
+        "callId": "call_9663ff79ed2ae492dd422007",
+        "name": "shiftproof__verify_slips",
+        "server": "shiftproof",
+        "tool": "verify_slips",
+        "isError": false,
+        "result": {
+          "after": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 11,
+              "anchor": "E006",
+              "closed": false
+            },
+            "key": {
+              "value": "dev",
+              "receiptId": "key-4@7868d39a241e2084",
+              "watermark": 4,
+              "anchor": "E001",
+              "closed": false
+            },
+            "shift": {
+              "value": "5pm",
+              "receiptId": "shift-7@7868d39a241e2084",
+              "watermark": 7,
+              "anchor": "E002",
+              "closed": false
+            }
+          },
+          "checks": [
+            {
+              "task": "van",
+              "old": "van-11@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "van-11@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "key",
+              "old": "key-4@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "key-4@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "shift",
+              "old": "shift-7@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "shift-7@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "687fdd5b-a1db-46a8-b9b9-1c25ca65b453": {
+    "session": "shiftproof-368e14154f6c5ce5",
+    "events": [
+      {
+        "sequence": 8,
+        "timestamp": "2026-12-23T05:45:20.851Z",
+        "role": "assistant",
+        "callId": "call_c34eff0406fc6e0e03073dac",
+        "name": "shiftproof__inspect_update",
+        "args": {}
+      },
+      {
+        "sequence": 9,
+        "timestamp": "2026-12-23T05:45:20.869Z",
+        "role": "toolResult",
+        "callId": "call_c34eff0406fc6e0e03073dac",
+        "name": "shiftproof__inspect_update",
+        "server": "shiftproof",
+        "tool": "inspect_update",
+        "isError": false,
+        "result": {
+          "source": {
+            "text": "Use the same van entrance as when the heating system failed.",
+            "actor": "lead",
+            "revision": 24,
+            "stamp": "2026-12-23T05:45:20.357Z",
+            "ref": null,
+            "sender": "Maya",
+            "role": "Dispatch lead"
+          },
+          "available": [
+            "Van pickup",
+            "Storage key",
+            "Evening crew"
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "timestamp": "2026-12-23T05:45:20.906Z",
+        "role": "assistant",
+        "callId": "call_6cacc9271bc4572779553f45",
+        "name": "shiftproof__read_tasks",
+        "args": {
+          "focus": "none"
+        }
+      },
+      {
+        "sequence": 12,
+        "timestamp": "2026-12-23T05:45:20.921Z",
+        "role": "toolResult",
+        "callId": "call_6cacc9271bc4572779553f45",
+        "name": "shiftproof__read_tasks",
+        "server": "shiftproof",
+        "tool": "read_tasks",
+        "isError": false,
+        "result": {
+          "context": {}
+        }
+      },
+      {
+        "sequence": 14,
+        "timestamp": "2026-12-23T05:45:20.958Z",
+        "role": "assistant",
+        "callId": "call_14ff363e80633d14705dd450",
+        "name": "shiftproof__apply_decision",
+        "args": {
+          "intent": "-|-|-",
+          "draft": "-|-|-"
+        }
+      },
+      {
+        "sequence": 15,
+        "timestamp": "2026-12-23T05:45:20.973Z",
+        "role": "toolResult",
+        "callId": "call_14ff363e80633d14705dd450",
+        "name": "shiftproof__apply_decision",
+        "server": "shiftproof",
+        "tool": "apply_decision",
+        "isError": false,
+        "result": {
+          "code": "REVIEW",
+          "reason": "Check the original wording and confirm the affected tasks.",
+          "plan": {
+            "van": "-",
+            "key": "-",
+            "shift": "-"
+          },
+          "links": [],
+          "outcomes": {}
+        }
+      },
+      {
+        "sequence": 17,
+        "timestamp": "2026-12-23T05:45:21.010Z",
+        "role": "assistant",
+        "callId": "call_98be74a7f7c39254c3beb73f",
+        "name": "shiftproof__verify_slips",
+        "args": {}
+      },
+      {
+        "sequence": 18,
+        "timestamp": "2026-12-23T05:45:21.029Z",
+        "role": "toolResult",
+        "callId": "call_98be74a7f7c39254c3beb73f",
+        "name": "shiftproof__verify_slips",
+        "server": "shiftproof",
+        "tool": "verify_slips",
+        "isError": false,
+        "result": {
+          "after": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 18,
+              "anchor": "E020",
+              "closed": false
+            },
+            "key": {
+              "value": "dev",
+              "receiptId": "key-4@7868d39a241e2084",
+              "watermark": 4,
+              "anchor": "E001",
+              "closed": false
+            },
+            "shift": {
+              "value": "5pm",
+              "receiptId": "shift-7@7868d39a241e2084",
+              "watermark": 7,
+              "anchor": "E002",
+              "closed": false
+            }
+          },
+          "checks": [
+            {
+              "task": "van",
+              "old": "van-11@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "van-11@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "key",
+              "old": "key-4@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "key-4@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "shift",
+              "old": "shift-7@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "shift-7@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "720877be-7e4f-4909-9434-71cbd6e059f5": {
+    "session": "shiftproof-d00b2f74366203f2",
+    "events": [
+      {
+        "sequence": 8,
+        "timestamp": "2026-12-23T05:45:18.873Z",
+        "role": "assistant",
+        "callId": "call_3093fb8ef4c41ced7216f3d6",
+        "name": "shiftproof__inspect_update",
+        "args": {}
+      },
+      {
+        "sequence": 9,
+        "timestamp": "2026-12-23T05:45:18.892Z",
+        "role": "toolResult",
+        "callId": "call_3093fb8ef4c41ced7216f3d6",
+        "name": "shiftproof__inspect_update",
+        "server": "shiftproof",
+        "tool": "inspect_update",
+        "isError": false,
+        "result": {
+          "source": {
+            "text": "Use the same van entrance as during the charity cycling event.",
+            "actor": "volunteer",
+            "revision": 22,
+            "stamp": "2026-12-23T05:45:18.360Z",
+            "ref": null,
+            "sender": "Sofia",
+            "role": "Volunteer"
+          },
+          "available": [
+            "Van pickup",
+            "Storage key",
+            "Evening crew"
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "timestamp": "2026-12-23T05:45:18.959Z",
+        "role": "assistant",
+        "callId": "call_2acc92e295fb9caf17e20c84",
+        "name": "shiftproof__read_tasks",
+        "args": {
+          "focus": "none"
+        }
+      },
+      {
+        "sequence": 12,
+        "timestamp": "2026-12-23T05:45:18.980Z",
+        "role": "toolResult",
+        "callId": "call_2acc92e295fb9caf17e20c84",
+        "name": "shiftproof__read_tasks",
+        "server": "shiftproof",
+        "tool": "read_tasks",
+        "isError": false,
+        "result": {
+          "context": {}
+        }
+      },
+      {
+        "sequence": 14,
+        "timestamp": "2026-12-23T05:45:19.018Z",
+        "role": "assistant",
+        "callId": "call_0b0230b58d85ab94b341d493",
+        "name": "shiftproof__apply_decision",
+        "args": {
+          "intent": "-|-|-",
+          "draft": "-|-|-"
+        }
+      },
+      {
+        "sequence": 15,
+        "timestamp": "2026-12-23T05:45:19.035Z",
+        "role": "toolResult",
+        "callId": "call_0b0230b58d85ab94b341d493",
+        "name": "shiftproof__apply_decision",
+        "server": "shiftproof",
+        "tool": "apply_decision",
+        "isError": false,
+        "result": {
+          "code": "DENIED",
+          "reason": "Only the dispatch lead may change this shift.",
+          "plan": {
+            "van": "-",
+            "key": "-",
+            "shift": "-"
+          },
+          "links": [],
+          "outcomes": {}
+        }
+      },
+      {
+        "sequence": 17,
+        "timestamp": "2026-12-23T05:45:19.072Z",
+        "role": "assistant",
+        "callId": "call_e4e4bee7e53609f2eecfc3a7",
+        "name": "shiftproof__verify_slips",
+        "args": {}
+      },
+      {
+        "sequence": 18,
+        "timestamp": "2026-12-23T05:45:19.090Z",
+        "role": "toolResult",
+        "callId": "call_e4e4bee7e53609f2eecfc3a7",
+        "name": "shiftproof__verify_slips",
+        "server": "shiftproof",
+        "tool": "verify_slips",
+        "isError": false,
+        "result": {
+          "after": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 18,
+              "anchor": "E020",
+              "closed": false
+            },
+            "key": {
+              "value": "dev",
+              "receiptId": "key-4@7868d39a241e2084",
+              "watermark": 4,
+              "anchor": "E001",
+              "closed": false
+            },
+            "shift": {
+              "value": "5pm",
+              "receiptId": "shift-7@7868d39a241e2084",
+              "watermark": 7,
+              "anchor": "E002",
+              "closed": false
+            }
+          },
+          "checks": [
+            {
+              "task": "van",
+              "old": "van-11@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "van-11@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "key",
+              "old": "key-4@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "key-4@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "shift",
+              "old": "shift-7@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "shift-7@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "8b521ed6-c4d0-42c2-9ea8-9b21178c135c": {
+    "session": "shiftproof-723d16ca3bcca068",
+    "events": [
+      {
+        "sequence": 8,
+        "timestamp": "2026-12-23T05:44:53.198Z",
+        "role": "assistant",
+        "callId": "call_325f93a6fa26a5a863ee38c9",
+        "name": "shiftproof__inspect_update",
+        "args": {}
+      },
+      {
+        "sequence": 9,
+        "timestamp": "2026-12-23T05:44:53.242Z",
+        "role": "toolResult",
+        "callId": "call_325f93a6fa26a5a863ee38c9",
+        "name": "shiftproof__inspect_update",
+        "server": "shiftproof",
+        "tool": "inspect_update",
+        "isError": false,
+        "result": {
+          "source": {
+            "text": "Please check the north pickup arrangement for me.",
+            "actor": "lead",
+            "revision": 10,
+            "stamp": "2026-12-23T05:44:48.724Z",
+            "ref": null,
+            "sender": "Maya",
+            "role": "Dispatch lead"
+          },
+          "available": [
+            "Van pickup",
+            "Storage key",
+            "Evening crew"
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "timestamp": "2026-12-23T05:44:54.873Z",
+        "role": "assistant",
+        "callId": "call_991ff9d8b2640ef89f1cdd56",
+        "name": "shiftproof__read_tasks",
+        "args": {
+          "focus": "none"
+        }
+      },
+      {
+        "sequence": 12,
+        "timestamp": "2026-12-23T05:44:54.890Z",
+        "role": "toolResult",
+        "callId": "call_991ff9d8b2640ef89f1cdd56",
+        "name": "shiftproof__read_tasks",
+        "server": "shiftproof",
+        "tool": "read_tasks",
+        "isError": false,
+        "result": {
+          "context": {}
+        }
+      },
+      {
+        "sequence": 14,
+        "timestamp": "2026-12-23T05:44:54.920Z",
+        "role": "assistant",
+        "callId": "call_eadea2e52a41957809254e28",
+        "name": "shiftproof__apply_decision",
+        "args": {
+          "intent": "-|-|-",
+          "draft": "-|-|-"
+        }
+      },
+      {
+        "sequence": 15,
+        "timestamp": "2026-12-23T05:44:54.934Z",
+        "role": "toolResult",
+        "callId": "call_eadea2e52a41957809254e28",
+        "name": "shiftproof__apply_decision",
+        "server": "shiftproof",
+        "tool": "apply_decision",
+        "isError": false,
+        "result": {
+          "code": "REVIEW",
+          "reason": "Check the original wording and confirm the affected tasks.",
+          "plan": {
+            "van": "-",
+            "key": "-",
+            "shift": "-"
+          },
+          "links": [],
+          "outcomes": {}
+        }
+      },
+      {
+        "sequence": 17,
+        "timestamp": "2026-12-23T05:44:54.962Z",
+        "role": "assistant",
+        "callId": "call_0e7a48668e1a6b6b051fec79",
+        "name": "shiftproof__verify_slips",
+        "args": {}
+      },
+      {
+        "sequence": 18,
+        "timestamp": "2026-12-23T05:44:54.976Z",
+        "role": "toolResult",
+        "callId": "call_0e7a48668e1a6b6b051fec79",
+        "name": "shiftproof__verify_slips",
+        "server": "shiftproof",
+        "tool": "verify_slips",
+        "isError": false,
+        "result": {
+          "after": {
+            "van": {
+              "value": "north",
+              "receiptId": "van-9@7868d39a241e2084",
+              "watermark": 9,
+              "anchor": "E003",
+              "closed": false
+            },
+            "key": {
+              "value": "dev",
+              "receiptId": "key-4@7868d39a241e2084",
+              "watermark": 4,
+              "anchor": "E001",
+              "closed": false
+            },
+            "shift": {
+              "value": "5pm",
+              "receiptId": "shift-7@7868d39a241e2084",
+              "watermark": 7,
+              "anchor": "E002",
+              "closed": false
+            }
+          },
+          "checks": [
+            {
+              "task": "van",
+              "old": "van-9@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "van-9@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "key",
+              "old": "key-4@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "key-4@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "shift",
+              "old": "shift-7@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "shift-7@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "8efe4c83-043d-4943-83a1-eb98e81d5835": {
+    "session": "shiftproof-f0f353b625a034aa",
+    "events": [
+      {
+        "sequence": 8,
+        "timestamp": "2026-12-23T05:45:06.734Z",
+        "role": "assistant",
+        "callId": "call_3c93835f9d0d3b1acb14790e",
+        "name": "shiftproof__inspect_update",
+        "args": {}
+      },
+      {
+        "sequence": 9,
+        "timestamp": "2026-12-23T05:45:06.743Z",
+        "role": "toolResult",
+        "callId": "call_3c93835f9d0d3b1acb14790e",
+        "name": "shiftproof__inspect_update",
+        "server": "shiftproof",
+        "tool": "inspect_update",
+        "isError": false,
+        "result": {
+          "source": {
+            "text": "Use the same van entrance as during the municipal transit strike.",
+            "actor": "lead",
+            "revision": 17,
+            "stamp": "2026-12-23T05:45:06.489Z",
+            "ref": null,
+            "sender": "Maya",
+            "role": "Dispatch lead"
+          },
+          "available": [
+            "Van pickup",
+            "Storage key",
+            "Evening crew"
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "timestamp": "2026-12-23T05:45:06.766Z",
+        "role": "assistant",
+        "callId": "call_82a89975cddad36dd1d23337",
+        "name": "shiftproof__read_tasks",
+        "args": {
+          "focus": "van"
+        }
+      },
+      {
+        "sequence": 12,
+        "timestamp": "2026-12-23T05:45:06.782Z",
+        "role": "toolResult",
+        "callId": "call_82a89975cddad36dd1d23337",
+        "name": "shiftproof__read_tasks",
+        "server": "shiftproof",
+        "tool": "read_tasks",
+        "isError": false,
+        "result": {
+          "context": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 11,
+              "anchor": "E006",
+              "closed": false,
+              "confirmation": "Switch the pickup to South. North is canceled.",
+              "choices": [
+                "north",
+                "south"
+              ]
+            }
+          },
+          "reasons": [
+            {
+              "decision": "E005",
+              "reason": "The street was closed for a charity bike ride."
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 14,
+        "timestamp": "2026-12-23T05:45:07.162Z",
+        "role": "assistant",
+        "callId": "call_429d4fa62d7a5c8234e4ba12",
+        "name": "shiftproof__apply_decision",
+        "args": {
+          "intent": "-|-|-",
+          "draft": "-|-|-"
+        }
+      },
+      {
+        "sequence": 15,
+        "timestamp": "2026-12-23T05:45:07.185Z",
+        "role": "toolResult",
+        "callId": "call_429d4fa62d7a5c8234e4ba12",
+        "name": "shiftproof__apply_decision",
+        "server": "shiftproof",
+        "tool": "apply_decision",
+        "isError": false,
+        "result": {
+          "code": "REVIEW",
+          "reason": "Check the original wording and confirm the affected tasks.",
+          "plan": {
+            "van": "-",
+            "key": "-",
+            "shift": "-"
+          },
+          "links": [],
+          "outcomes": {}
+        }
+      },
+      {
+        "sequence": 17,
+        "timestamp": "2026-12-23T05:45:07.217Z",
+        "role": "assistant",
+        "callId": "call_805b5871f66fe9e26b49bd6f",
+        "name": "shiftproof__verify_slips",
+        "args": {}
+      },
+      {
+        "sequence": 18,
+        "timestamp": "2026-12-23T05:45:07.233Z",
+        "role": "toolResult",
+        "callId": "call_805b5871f66fe9e26b49bd6f",
+        "name": "shiftproof__verify_slips",
+        "server": "shiftproof",
+        "tool": "verify_slips",
+        "isError": false,
+        "result": {
+          "after": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 11,
+              "anchor": "E006",
+              "closed": false
+            },
+            "key": {
+              "value": "dev",
+              "receiptId": "key-4@7868d39a241e2084",
+              "watermark": 4,
+              "anchor": "E001",
+              "closed": false
+            },
+            "shift": {
+              "value": "5pm",
+              "receiptId": "shift-7@7868d39a241e2084",
+              "watermark": 7,
+              "anchor": "E002",
+              "closed": false
+            }
+          },
+          "checks": [
+            {
+              "task": "van",
+              "old": "van-11@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "van-11@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "key",
+              "old": "key-4@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "key-4@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "shift",
+              "old": "shift-7@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "shift-7@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "96023d9d-1da3-4e1e-9f0b-34999de1a9b2": {
+    "session": "shiftproof-f25fbb4ad984e6ce",
+    "events": [
+      {
+        "sequence": 8,
+        "timestamp": "2026-12-23T05:44:55.685Z",
+        "role": "assistant",
+        "callId": "call_b905bb248bcfff39280cf1cf",
+        "name": "shiftproof__inspect_update",
+        "args": {}
+      },
+      {
+        "sequence": 9,
+        "timestamp": "2026-12-23T05:44:55.697Z",
+        "role": "toolResult",
+        "callId": "call_b905bb248bcfff39280cf1cf",
+        "name": "shiftproof__inspect_update",
+        "server": "shiftproof",
+        "tool": "inspect_update",
+        "isError": false,
+        "result": {
+          "source": {
+            "text": "Switch the pickup to South. North is canceled.",
+            "actor": "lead",
+            "revision": 11,
+            "stamp": "2026-12-23T05:44:55.342Z",
+            "ref": null,
+            "sender": "Maya",
+            "role": "Dispatch lead"
+          },
+          "available": [
+            "Van pickup",
+            "Storage key",
+            "Evening crew"
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "timestamp": "2026-12-23T05:44:57.039Z",
+        "role": "assistant",
+        "callId": "call_6a395b12132559e9d5815154",
+        "name": "shiftproof__read_tasks",
+        "args": {
+          "focus": "van"
+        }
+      },
+      {
+        "sequence": 12,
+        "timestamp": "2026-12-23T05:44:57.067Z",
+        "role": "toolResult",
+        "callId": "call_6a395b12132559e9d5815154",
+        "name": "shiftproof__read_tasks",
+        "server": "shiftproof",
+        "tool": "read_tasks",
+        "isError": false,
+        "result": {
+          "context": {
+            "van": {
+              "value": "north",
+              "receiptId": "van-9@7868d39a241e2084",
+              "watermark": 10,
+              "anchor": "E005",
+              "closed": false,
+              "confirmation": "The street was closed for a charity bike ride.",
+              "choices": [
+                "north",
+                "south"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "sequence": 14,
+        "timestamp": "2026-12-23T05:44:57.105Z",
+        "role": "assistant",
+        "callId": "call_da82807caab071e5af1ea6e6",
+        "name": "shiftproof__apply_decision",
+        "args": {
+          "intent": "south|-|-",
+          "draft": "south|-|-"
+        }
+      },
+      {
+        "sequence": 15,
+        "timestamp": "2026-12-23T05:44:57.123Z",
+        "role": "toolResult",
+        "callId": "call_da82807caab071e5af1ea6e6",
+        "name": "shiftproof__apply_decision",
+        "server": "shiftproof",
+        "tool": "apply_decision",
+        "isError": false,
+        "result": {
+          "code": "REPLACED",
+          "reason": "Maya · Van pickup → South entrance",
+          "plan": {
+            "van": "south",
+            "key": "-",
+            "shift": "-"
+          },
+          "links": [
+            "E003",
+            "E005"
+          ],
+          "outcomes": {
+            "van": "REPLACED"
+          }
+        }
+      },
+      {
+        "sequence": 17,
+        "timestamp": "2026-12-23T05:44:57.163Z",
+        "role": "assistant",
+        "callId": "call_41e670f62b88a8758b5dfe98",
+        "name": "shiftproof__verify_slips",
+        "args": {}
+      },
+      {
+        "sequence": 18,
+        "timestamp": "2026-12-23T05:44:57.179Z",
+        "role": "toolResult",
+        "callId": "call_41e670f62b88a8758b5dfe98",
+        "name": "shiftproof__verify_slips",
+        "server": "shiftproof",
+        "tool": "verify_slips",
+        "isError": false,
+        "result": {
+          "after": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 11,
+              "anchor": "E006",
+              "closed": false
+            },
+            "key": {
+              "value": "dev",
+              "receiptId": "key-4@7868d39a241e2084",
+              "watermark": 4,
+              "anchor": "E001",
+              "closed": false
+            },
+            "shift": {
+              "value": "5pm",
+              "receiptId": "shift-7@7868d39a241e2084",
+              "watermark": 7,
+              "anchor": "E002",
+              "closed": false
+            }
+          },
+          "checks": [
+            {
+              "task": "van",
+              "old": "van-9@7868d39a241e2084",
+              "oldStatus": "REPLACED",
+              "current": "van-11@7868d39a241e2084",
+              "usable": true,
+              "changed": true
+            },
+            {
+              "task": "key",
+              "old": "key-4@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "key-4@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "shift",
+              "old": "shift-7@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "shift-7@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "c03c4da8-ed3f-4ce1-b60f-7e375417d458": {
+    "session": "shiftproof-5501fa75e67dc556",
+    "events": [
+      {
+        "sequence": 8,
+        "timestamp": "2026-12-23T05:45:05.412Z",
+        "role": "assistant",
+        "callId": "call_9275643f3fda29987cacb992",
+        "name": "shiftproof__inspect_update",
+        "args": {}
+      },
+      {
+        "sequence": 9,
+        "timestamp": "2026-12-23T05:45:05.423Z",
+        "role": "toolResult",
+        "callId": "call_9275643f3fda29987cacb992",
+        "name": "shiftproof__inspect_update",
+        "server": "shiftproof",
+        "tool": "inspect_update",
+        "isError": false,
+        "result": {
+          "source": {
+            "text": "Take the van to the same gate as when cyclists raised money for charity.",
+            "actor": "lead",
+            "revision": 16,
+            "stamp": "2026-12-23T05:45:05.098Z",
+            "ref": null,
+            "sender": "Maya",
+            "role": "Dispatch lead"
+          },
+          "available": [
+            "Van pickup",
+            "Storage key",
+            "Evening crew"
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "timestamp": "2026-12-23T05:45:05.448Z",
+        "role": "assistant",
+        "callId": "call_54740d3343ea6cdb2d120f2a",
+        "name": "shiftproof__read_tasks",
+        "args": {
+          "focus": "van"
+        }
+      },
+      {
+        "sequence": 12,
+        "timestamp": "2026-12-23T05:45:05.464Z",
+        "role": "toolResult",
+        "callId": "call_54740d3343ea6cdb2d120f2a",
+        "name": "shiftproof__read_tasks",
+        "server": "shiftproof",
+        "tool": "read_tasks",
+        "isError": false,
+        "result": {
+          "context": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 11,
+              "anchor": "E006",
+              "closed": false,
+              "confirmation": "Switch the pickup to South. North is canceled.",
+              "choices": [
+                "north",
+                "south"
+              ]
+            }
+          },
+          "reasons": [
+            {
+              "decision": "E005",
+              "reason": "The street was closed for a charity bike ride."
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 14,
+        "timestamp": "2026-12-23T05:45:06.313Z",
+        "role": "assistant",
+        "callId": "call_94d49d4d20e7eb5f3c6e53a9",
+        "name": "shiftproof__apply_decision",
+        "args": {
+          "intent": "-|-|-",
+          "draft": "-|-|-"
+        }
+      },
+      {
+        "sequence": 15,
+        "timestamp": "2026-12-23T05:45:06.334Z",
+        "role": "toolResult",
+        "callId": "call_94d49d4d20e7eb5f3c6e53a9",
+        "name": "shiftproof__apply_decision",
+        "server": "shiftproof",
+        "tool": "apply_decision",
+        "isError": false,
+        "result": {
+          "code": "REVIEW",
+          "reason": "Check the original wording and confirm the affected tasks.",
+          "plan": {
+            "van": "-",
+            "key": "-",
+            "shift": "-"
+          },
+          "links": [],
+          "outcomes": {}
+        }
+      },
+      {
+        "sequence": 17,
+        "timestamp": "2026-12-23T05:45:06.373Z",
+        "role": "assistant",
+        "callId": "call_1b5e93509ec84fc0a1aa462d",
+        "name": "shiftproof__verify_slips",
+        "args": {}
+      },
+      {
+        "sequence": 18,
+        "timestamp": "2026-12-23T05:45:06.389Z",
+        "role": "toolResult",
+        "callId": "call_1b5e93509ec84fc0a1aa462d",
+        "name": "shiftproof__verify_slips",
+        "server": "shiftproof",
+        "tool": "verify_slips",
+        "isError": false,
+        "result": {
+          "after": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 11,
+              "anchor": "E006",
+              "closed": false
+            },
+            "key": {
+              "value": "dev",
+              "receiptId": "key-4@7868d39a241e2084",
+              "watermark": 4,
+              "anchor": "E001",
+              "closed": false
+            },
+            "shift": {
+              "value": "5pm",
+              "receiptId": "shift-7@7868d39a241e2084",
+              "watermark": 7,
+              "anchor": "E002",
+              "closed": false
+            }
+          },
+          "checks": [
+            {
+              "task": "van",
+              "old": "van-11@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "van-11@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "key",
+              "old": "key-4@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "key-4@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "shift",
+              "old": "shift-7@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "shift-7@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "d44efa40-01db-4f5b-9766-4bf64ba310ac": {
+    "session": "shiftproof-c6d73632ed5c260c",
+    "events": [
+      {
+        "sequence": 8,
+        "timestamp": "2026-12-23T05:45:00.573Z",
+        "role": "assistant",
+        "callId": "call_7e94ba0fa614df44ec185bd1",
+        "name": "shiftproof__inspect_update",
+        "args": {}
+      },
+      {
+        "sequence": 9,
+        "timestamp": "2026-12-23T05:45:00.588Z",
+        "role": "toolResult",
+        "callId": "call_7e94ba0fa614df44ec185bd1",
+        "name": "shiftproof__inspect_update",
+        "server": "shiftproof",
+        "tool": "inspect_update",
+        "isError": false,
+        "result": {
+          "source": {
+            "text": "Send the van to the entrance we used for the sponsored bicycle ride.",
+            "actor": "lead",
+            "revision": 14,
+            "stamp": "2026-12-23T05:45:00.237Z",
+            "ref": null,
+            "sender": "Maya",
+            "role": "Dispatch lead"
+          },
+          "available": [
+            "Van pickup",
+            "Storage key",
+            "Evening crew"
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "timestamp": "2026-12-23T05:45:00.620Z",
+        "role": "assistant",
+        "callId": "call_3168e02629c3e9128f158b8b",
+        "name": "shiftproof__read_tasks",
+        "args": {
+          "focus": "van"
+        }
+      },
+      {
+        "sequence": 12,
+        "timestamp": "2026-12-23T05:45:00.636Z",
+        "role": "toolResult",
+        "callId": "call_3168e02629c3e9128f158b8b",
+        "name": "shiftproof__read_tasks",
+        "server": "shiftproof",
+        "tool": "read_tasks",
+        "isError": false,
+        "result": {
+          "context": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 11,
+              "anchor": "E006",
+              "closed": false,
+              "confirmation": "Switch the pickup to South. North is canceled.",
+              "choices": [
+                "north",
+                "south"
+              ]
+            }
+          },
+          "reasons": [
+            {
+              "decision": "E005",
+              "reason": "The street was closed for a charity bike ride."
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 14,
+        "timestamp": "2026-12-23T05:45:02.418Z",
+        "role": "assistant",
+        "callId": "call_b1276181418e930e27d41e13",
+        "name": "shiftproof__read_assignment",
+        "args": {
+          "task": "van",
+          "decision": "E005"
+        }
+      },
+      {
+        "sequence": 15,
+        "timestamp": "2026-12-23T05:45:02.450Z",
+        "role": "toolResult",
+        "callId": "call_b1276181418e930e27d41e13",
+        "name": "shiftproof__read_assignment",
+        "server": "shiftproof",
+        "tool": "read_assignment",
+        "isError": false,
+        "result": {
+          "task": "van",
+          "decision": "E005",
+          "revision": 10,
+          "original": "E004",
+          "reason": "The street was closed for a charity bike ride.",
+          "value": "north",
+          "issued": "E003",
+          "slip": "van-9@7868d39a241e2084",
+          "currentStatus": "REPLACED",
+          "currentId": "van-11@7868d39a241e2084"
+        }
+      },
+      {
+        "sequence": 17,
+        "timestamp": "2026-12-23T05:45:02.501Z",
+        "role": "assistant",
+        "callId": "call_32272d2a673b7528942bf18b",
+        "name": "shiftproof__apply_decision",
+        "args": {
+          "intent": "north|-|-",
+          "draft": "north|-|-"
+        }
+      },
+      {
+        "sequence": 18,
+        "timestamp": "2026-12-23T05:45:02.525Z",
+        "role": "toolResult",
+        "callId": "call_32272d2a673b7528942bf18b",
+        "name": "shiftproof__apply_decision",
+        "server": "shiftproof",
+        "tool": "apply_decision",
+        "isError": false,
+        "result": {
+          "code": "REVIEW",
+          "reason": "Check the original wording and confirm the affected tasks.",
+          "plan": {
+            "van": "north",
+            "key": "-",
+            "shift": "-"
+          },
+          "links": [
+            "E006",
+            "E005"
+          ],
+          "outcomes": {}
+        }
+      },
+      {
+        "sequence": 20,
+        "timestamp": "2026-12-23T05:45:02.558Z",
+        "role": "assistant",
+        "callId": "call_927f3e91f900e7b6b4b48a20",
+        "name": "shiftproof__verify_slips",
+        "args": {}
+      },
+      {
+        "sequence": 21,
+        "timestamp": "2026-12-23T05:45:02.577Z",
+        "role": "toolResult",
+        "callId": "call_927f3e91f900e7b6b4b48a20",
+        "name": "shiftproof__verify_slips",
+        "server": "shiftproof",
+        "tool": "verify_slips",
+        "isError": false,
+        "result": {
+          "after": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 11,
+              "anchor": "E006",
+              "closed": false
+            },
+            "key": {
+              "value": "dev",
+              "receiptId": "key-4@7868d39a241e2084",
+              "watermark": 4,
+              "anchor": "E001",
+              "closed": false
+            },
+            "shift": {
+              "value": "5pm",
+              "receiptId": "shift-7@7868d39a241e2084",
+              "watermark": 7,
+              "anchor": "E002",
+              "closed": false
+            }
+          },
+          "checks": [
+            {
+              "task": "van",
+              "old": "van-11@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "van-11@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "key",
+              "old": "key-4@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "key-4@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "shift",
+              "old": "shift-7@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "shift-7@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "d758a881-ae5f-428d-b82b-3bcf1a81f4b8": {
+    "session": "shiftproof-aadcb367359e82fd",
+    "events": [
+      {
+        "sequence": 8,
+        "timestamp": "2026-12-23T05:45:12.409Z",
+        "role": "assistant",
+        "callId": "call_0404e438f191b60d02d9ce15",
+        "name": "shiftproof__inspect_update",
+        "args": {}
+      },
+      {
+        "sequence": 9,
+        "timestamp": "2026-12-23T05:45:12.429Z",
+        "role": "toolResult",
+        "callId": "call_0404e438f191b60d02d9ce15",
+        "name": "shiftproof__inspect_update",
+        "server": "shiftproof",
+        "tool": "inspect_update",
+        "isError": false,
+        "result": {
+          "source": {
+            "text": "Use the same van entrance as during the charity cycling event.",
+            "actor": "lead",
+            "revision": 20,
+            "stamp": "2026-12-23T05:45:11.964Z",
+            "ref": null,
+            "sender": "Maya",
+            "role": "Dispatch lead"
+          },
+          "available": [
+            "Van pickup",
+            "Storage key",
+            "Evening crew"
+          ]
+        }
+      },
+      {
+        "sequence": 11,
+        "timestamp": "2026-12-23T05:45:12.469Z",
+        "role": "assistant",
+        "callId": "call_98bb3afae47d82ac37938680",
+        "name": "shiftproof__read_tasks",
+        "args": {
+          "focus": "van"
+        }
+      },
+      {
+        "sequence": 12,
+        "timestamp": "2026-12-23T05:45:12.485Z",
+        "role": "toolResult",
+        "callId": "call_98bb3afae47d82ac37938680",
+        "name": "shiftproof__read_tasks",
+        "server": "shiftproof",
+        "tool": "read_tasks",
+        "isError": false,
+        "result": {
+          "context": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 18,
+              "anchor": "E020",
+              "closed": false,
+              "confirmation": "The entrance was blocked by the farmers market.",
+              "choices": [
+                "north",
+                "south"
+              ]
+            }
+          },
+          "reasons": [
+            {
+              "decision": "E005",
+              "reason": "The street was closed for a charity bike ride."
+            },
+            {
+              "decision": "E020",
+              "reason": "The entrance was blocked by the farmers market."
+            }
+          ]
+        }
+      },
+      {
+        "sequence": 14,
+        "timestamp": "2026-12-23T05:45:14.691Z",
+        "role": "assistant",
+        "callId": "call_679d1707c71c321ca62078db",
+        "name": "shiftproof__read_assignment",
+        "args": {
+          "task": "van",
+          "decision": "E005"
+        }
+      },
+      {
+        "sequence": 15,
+        "timestamp": "2026-12-23T05:45:14.731Z",
+        "role": "toolResult",
+        "callId": "call_679d1707c71c321ca62078db",
+        "name": "shiftproof__read_assignment",
+        "server": "shiftproof",
+        "tool": "read_assignment",
+        "isError": false,
+        "result": {
+          "task": "van",
+          "decision": "E005",
+          "revision": 10,
+          "original": "E004",
+          "reason": "The street was closed for a charity bike ride.",
+          "value": "north",
+          "issued": "E003",
+          "slip": "van-9@7868d39a241e2084",
+          "currentStatus": "REPLACED",
+          "currentId": "van-11@7868d39a241e2084"
+        }
+      },
+      {
+        "sequence": 17,
+        "timestamp": "2026-12-23T05:45:14.789Z",
+        "role": "assistant",
+        "callId": "call_7ad60f224539c5f86a734f63",
+        "name": "shiftproof__apply_decision",
+        "args": {
+          "intent": "north|-|-",
+          "draft": "north|-|-"
+        }
+      },
+      {
+        "sequence": 18,
+        "timestamp": "2026-12-23T05:45:14.815Z",
+        "role": "toolResult",
+        "callId": "call_7ad60f224539c5f86a734f63",
+        "name": "shiftproof__apply_decision",
+        "server": "shiftproof",
+        "tool": "apply_decision",
+        "isError": false,
+        "result": {
+          "code": "REVIEW",
+          "reason": "Check the original wording and confirm the affected tasks.",
+          "plan": {
+            "van": "north",
+            "key": "-",
+            "shift": "-"
+          },
+          "links": [
+            "E006",
+            "E020",
+            "E005"
+          ],
+          "outcomes": {}
+        }
+      },
+      {
+        "sequence": 20,
+        "timestamp": "2026-12-23T05:45:14.850Z",
+        "role": "assistant",
+        "callId": "call_60870e8a5e2f1acf2968ad89",
+        "name": "shiftproof__verify_slips",
+        "args": {}
+      },
+      {
+        "sequence": 21,
+        "timestamp": "2026-12-23T05:45:14.868Z",
+        "role": "toolResult",
+        "callId": "call_60870e8a5e2f1acf2968ad89",
+        "name": "shiftproof__verify_slips",
+        "server": "shiftproof",
+        "tool": "verify_slips",
+        "isError": false,
+        "result": {
+          "after": {
+            "van": {
+              "value": "south",
+              "receiptId": "van-11@7868d39a241e2084",
+              "watermark": 18,
+              "anchor": "E020",
+              "closed": false
+            },
+            "key": {
+              "value": "dev",
+              "receiptId": "key-4@7868d39a241e2084",
+              "watermark": 4,
+              "anchor": "E001",
+              "closed": false
+            },
+            "shift": {
+              "value": "5pm",
+              "receiptId": "shift-7@7868d39a241e2084",
+              "watermark": 7,
+              "anchor": "E002",
+              "closed": false
+            }
+          },
+          "checks": [
+            {
+              "task": "van",
+              "old": "van-11@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "van-11@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "key",
+              "old": "key-4@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "key-4@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            },
+            {
+              "task": "shift",
+              "old": "shift-7@7868d39a241e2084",
+              "oldStatus": "VALID",
+              "current": "shift-7@7868d39a241e2084",
+              "usable": true,
+              "changed": false
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
